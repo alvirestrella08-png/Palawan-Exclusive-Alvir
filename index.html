@@ -65,9 +65,43 @@
 
         @keyframes jeepBounce {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-2.5px) rotate(-0.7deg); }
+            50% { transform: translateY(-2.8px) rotate(-0.7deg); }
         }
-        .jeep-bob { animation: jeepBounce 0.95s ease-in-out infinite; }
+        .jeep-bob { animation: jeepBounce 0.85s ease-in-out infinite; }
+
+        @keyframes toploadSway {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            35% { transform: translateY(-2.5px) rotate(-2deg); }
+            70% { transform: translateY(-1.5px) rotate(2deg); }
+        }
+        .topload-passenger { transform-box: fill-box; transform-origin: bottom center; animation: toploadSway 1.1s ease-in-out infinite; }
+
+        @keyframes barkerHop {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-4deg); }
+            55% { transform: translateY(0px) rotate(3deg); }
+            80% { transform: translateY(-3px) rotate(-2deg); }
+        }
+        .tarsier-barker-anim { transform-box: fill-box; transform-origin: bottom center; animation: barkerHop 1.3s ease-in-out infinite; }
+
+        @keyframes barkerWave {
+            0%, 100% { transform: rotate(0deg); }
+            40% { transform: rotate(-28deg); }
+            75% { transform: rotate(14deg); }
+        }
+        .barker-arm { transform-box: fill-box; transform-origin: 20% 80%; animation: barkerWave 0.65s ease-in-out infinite; }
+
+        @keyframes bubblePop {
+            0%, 100% { transform: scale(1) translateY(0px); }
+            50% { transform: scale(1.04) translateY(-2px); }
+        }
+        .barker-bubble { animation: bubblePop 1.8s ease-in-out infinite; }
+
+        @keyframes exhaustPuff {
+            0% { opacity: 0.85; transform: translate(0, 0) scale(0.5); }
+            100% { opacity: 0; transform: translate(-22px, -8px) scale(1.6); }
+        }
+        .exhaust-smoke { animation: exhaustPuff 0.9s ease-out infinite; }
 
         @keyframes sparklePulse {
             0%, 100% { opacity: 0.15; transform: scale(0.5) rotate(0deg); }
@@ -211,7 +245,7 @@
         <div id="ytBgmPlayer"></div>
     </div>
 
-    <!-- 3-Step Onboarding Welcome Banner Overlay -->
+    <!-- 3-Step Onboarding Welcome Banner Overlay (Welcome -> Thank-You Gift Referral -> Meet The Owner) -->
     <div id="onboardingOverlay" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div id="onboardingBox" class="modal-pop w-full max-w-2xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto"></div>
     </div>
@@ -271,177 +305,241 @@
     <!-- Pure Extra-Large Palawan Wildlife Animation Stage -->
     <div id="wildlifeStage" class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center overflow-hidden bg-slate-900/20 backdrop-blur-[1px]" aria-hidden="true"></div>
 
-    <!-- Top Premium Light Header with 5 Palawan Main Tabs -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 pt-3 pb-2.5 sticky top-0 z-30 shadow-xs">
-        <div class="absolute top-0 left-0 right-0 h-1.5 flex">
+    <!-- Sticky Top Header + Frozen Jeepney Progress Bar -->
+    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+        <div class="h-1.5 flex">
             <div class="w-1/2 bg-phBlue"></div>
             <div class="w-1/2 bg-phRed"></div>
         </div>
-        <div class="max-w-6xl mx-auto flex flex-col gap-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="flex items-center shrink-0">
-                        <div class="w-0.5 h-8 bg-slate-800 rounded-full"></div>
-                        <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag ml-0.5">
-                            <rect width="42" height="13" fill="#0038A8"/>
-                            <rect y="13" width="42" height="13" fill="#CE1126"/>
-                            <polygon points="0,0 20,13 0,26" fill="#FFFFFF"/>
-                            <circle cx="7" cy="13" r="3.5" fill="#FCD116"/>
+
+        <header class="px-4 sm:px-6 pt-2.5 pb-2">
+            <div class="max-w-6xl mx-auto flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center shrink-0">
+                            <div class="w-0.5 h-8 bg-slate-800 rounded-full"></div>
+                            <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag ml-0.5">
+                                <rect width="42" height="13" fill="#0038A8"/>
+                                <rect y="13" width="42" height="13" fill="#CE1126"/>
+                                <polygon points="0,0 20,13 0,26" fill="#FFFFFF"/>
+                                <circle cx="7" cy="13" r="3.5" fill="#FCD116"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h1 class="signboard-title text-xl sm:text-2xl text-slate-900 leading-none">
+                                    Byahe ni <span class="text-phBlue">Alvir</span>
+                                </h1>
+                                <span class="px-2.5 py-0.5 rounded-full bg-phRed text-white text-[10px] font-extrabold uppercase tracking-wider">
+                                    Palawan Exclusive
+                                </span>
+                            </div>
+                            <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Custom Palawan Island Calculator · Published Rates · No Hidden Fees</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <button type="button" onclick="reopenIntro()"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs font-extrabold text-phBlue flex items-center gap-1.5 transition">
+                            <span>👋</span>
+                            <span>Meet The Owner</span>
+                        </button>
+
+                        <button type="button" id="btnBgm" onclick="toggleBgm()"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-amber-300 bg-phYellow/40 hover:bg-phYellow/70 text-xs font-extrabold text-slate-900 flex items-center gap-1.5 transition">
+                            <span id="bgmIcon">🎵</span>
+                            <span id="bgmLabel">Music ON</span>
+                        </button>
+
+                        <button type="button" id="btnSound" onclick="toggleSound()"
+                            class="px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition">
+                            <span id="soundIcon">🔊</span>
+                            <span id="soundLabel">SFX ON</span>
+                        </button>
+
+                        <div class="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
+                            <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">EN</button>
+                            <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">TL</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Palawan Destination Main Tabs -->
+                <nav id="palawanMainTabs" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pt-1 border-t border-slate-100" aria-label="Palawan Destinations"></nav>
+            </div>
+        </header>
+
+        <!-- Frozen Progress Track with Animated Topload Animals + Tarsier Barker + Dynamic Destination Signboard -->
+        <div class="bg-slate-50/85 border-t border-slate-200/70 px-4 sm:px-6 py-2">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-phYellow border-2 border-slate-900 signboard-title text-xs text-slate-950 shadow-2xs tracking-wide" id="jeepSignboardBadge">
+                            ★ BYAHENG PPS ★
+                        </span>
+                        <div class="barker-bubble inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-2xl bg-phBlue text-white text-[11px] font-extrabold shadow-xs border border-blue-900">
+                            <span>🐵</span>
+                            <span id="tarsierBarkerText">"Oh punuin n'yo na, lalakad na pa-PPS!"</span>
+                        </div>
+                        <span class="hidden lg:inline-block text-[11px] font-semibold text-slate-500" id="routeSubStations"></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="playRandomJeepHorn()" title="Busina ng Jeep!"
+                            class="px-2 py-0.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-phRed font-extrabold text-[11px] transition">
+                            📯 Busina
+                        </button>
+                        <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">13%</span>
+                    </div>
+                </div>
+
+                <!-- Road Track + Topload Jeepney + Destination Finish Line (No Airport) -->
+                <div class="relative h-20 sm:h-24 flex items-end pb-1.5 mb-1.5">
+                    <!-- Start Badge: Manila (MNL) -->
+                    <div class="absolute left-0 bottom-0.5 flex items-center gap-1 bg-phBlue text-white border-2 border-phBlueDark rounded-xl px-2 py-1 shadow-xs z-10">
+                        <span class="text-xs">🛫</span>
+                        <div>
+                            <div class="text-[8px] font-bold uppercase tracking-wider text-phYellow leading-none">Start</div>
+                            <div class="signboard-title text-[10px] sm:text-[11px] leading-tight">Manila</div>
+                        </div>
+                    </div>
+
+                    <!-- Roadway Base Line -->
+                    <div class="w-full h-3 rounded-full bg-slate-800 border border-slate-950 overflow-hidden mx-16 sm:mx-24 relative shadow-inner">
+                        <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 13%"></div>
+                    </div>
+
+                    <!-- Dynamic Finish Line: Chosen Destination (No Airport) -->
+                    <div id="finishFlag" class="absolute right-0 bottom-0.5 flex items-center gap-1.5 bg-white border-2 border-slate-900 rounded-xl px-2 py-1 shadow-xs z-10 max-w-[155px] sm:max-w-[200px]">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 rounded-xs border border-slate-900">
+                            <rect width="6" height="6" x="0" y="0" fill="#0F172A"/><rect width="6" height="6" x="6" y="0" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="0" fill="#0F172A"/><rect width="6" height="6" x="18" y="0" fill="#FFFFFF"/>
+                            <rect width="6" height="6" x="0" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="6" fill="#0F172A"/><rect width="6" height="6" x="12" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="6" fill="#0F172A"/>
+                            <rect width="6" height="6" x="0" y="12" fill="#0F172A"/><rect width="6" height="6" x="6" y="12" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="12" fill="#0F172A"/><rect width="6" height="6" x="18" y="12" fill="#FFFFFF"/>
+                            <rect width="6" height="6" x="0" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="18" fill="#0F172A"/><rect width="6" height="6" x="12" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="18" fill="#0F172A"/>
+                        </svg>
+                        <span id="finishDestinationLabel" class="signboard-title text-[10px] sm:text-xs text-slate-950 leading-tight truncate">
+                            Puerto Princesa
+                        </span>
+                    </div>
+
+                    <!-- Moving Jeepney with Cute Animals on Topload + Tarsier Barker -->
+                    <div id="jeepneyMover" onclick="playRandomJeepHorn()" title="Click for Jeepney Busina!"
+                        class="cursor-pointer absolute bottom-0 -translate-x-1/2 transition-all duration-500 ease-out z-20 jeep-bob" style="left: 20%;">
+                        <svg viewBox="0 0 230 145" class="w-28 sm:w-36 h-16 sm:h-20 drop-shadow-md overflow-visible">
+                            <!-- Exhaust Smoke Puffs -->
+                            <circle class="exhaust-smoke" cx="28" cy="116" r="4.5" fill="#CBD5E1"/>
+                            <circle class="exhaust-smoke" style="animation-delay:0.45s" cx="22" cy="118" r="3.5" fill="#E2E8F0"/>
+
+                            <!-- TARSIER BARKER HANGING ON REAR ESTRIBO -->
+                            <g class="tarsier-barker-anim">
+                                <rect x="26" y="108" width="16" height="4" rx="1.5" fill="#475569" stroke="#0F172A" stroke-width="1.3"/>
+                                <ellipse cx="32" cy="96" rx="8" ry="11" fill="#8B6444" stroke="#291A10" stroke-width="1.5"/>
+                                <path d="M38,90 L48,84" stroke="#6E4E34" stroke-width="3.2" stroke-linecap="round"/>
+                                <g class="barker-arm">
+                                    <path d="M26,90 Q14,80 18,68" stroke="#8B6444" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                                    <circle cx="18" cy="67" r="2.5" fill="#A17A56"/>
+                                </g>
+                                <circle cx="30" cy="79" r="10.5" fill="#A17A56" stroke="#291A10" stroke-width="1.5"/>
+                                <circle cx="26" cy="78" r="3.8" fill="#FDE68A" stroke="#0F172A" stroke-width="1"/>
+                                <circle cx="26" cy="78" r="2" fill="#0F172A"/>
+                                <circle cx="34" cy="78" r="3.8" fill="#FDE68A" stroke="#0F172A" stroke-width="1"/>
+                                <circle cx="34" cy="78" r="2" fill="#0F172A"/>
+                                <ellipse cx="30" cy="84" rx="2.5" ry="2" fill="#CE1126"/>
+                            </g>
+
+                            <!-- TOPLOAD PASSENGERS (ANIMALS ON THE ROOF RACK!) -->
+                            <!-- 1. Cute Pawikan (Sea Turtle) -->
+                            <g class="topload-passenger" style="animation-delay:0.1s">
+                                <ellipse cx="70" cy="34" rx="11" ry="8" fill="#1F594B" stroke="#091C17" stroke-width="1.5"/>
+                                <circle cx="62" cy="28" r="5" fill="#2A7461" stroke="#091C17" stroke-width="1.3"/>
+                                <circle cx="60" cy="27" r="1.2" fill="#0F172A"/>
+                            </g>
+
+                            <!-- 2. Cute Philippine Eagle (Haribon) -->
+                            <g class="topload-passenger" style="animation-delay:0.35s">
+                                <ellipse cx="98" cy="31" rx="8" ry="10" fill="#5C3A21" stroke="#29170B" stroke-width="1.5"/>
+                                <circle cx="98" cy="20" r="6.5" fill="#FEF3C7" stroke="#92400E" stroke-width="1.3"/>
+                                <path d="M93,14 L96,10 L98,14 L100,10 L103,14" fill="#D97706" stroke="#451A03" stroke-width="1"/>
+                                <polygon points="103,20 108,22 103,24" fill="#FACC15" stroke="#713F12" stroke-width="1"/>
+                                <circle cx="100" cy="19" r="1.2" fill="#0F172A"/>
+                            </g>
+
+                            <!-- 3. Cute Carabao / Tamaraw -->
+                            <g class="topload-passenger" style="animation-delay:0.6s">
+                                <rect x="118" y="21" width="16" height="16" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+                                <path d="M119,22 Q111,13 114,25" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M133,22 Q141,13 138,25" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+                                <circle cx="123" cy="27" r="1.3" fill="#FFFFFF"/>
+                                <circle cx="130" cy="27" r="1.3" fill="#FFFFFF"/>
+                                <ellipse cx="126.5" cy="32" rx="4.5" ry="2.5" fill="#475569"/>
+                            </g>
+
+                            <!-- Philippine Flag Pole at Rear Roof -->
+                            <line x1="48" y1="16" x2="48" y2="48" stroke="#0F172A" stroke-width="2.2"/>
+                            <rect x="30" y="16" width="18" height="6" fill="#0038A8" stroke="#0F172A" stroke-width="1"/>
+                            <rect x="30" y="22" width="18" height="6" fill="#CE1126" stroke="#0F172A" stroke-width="1"/>
+                            <polygon points="48,16 39,22 48,28" fill="#FFFFFF"/>
+                            <circle cx="45" cy="22" r="1.4" fill="#FCD116"/>
+
+                            <!-- Roof Luggage Rack -->
+                            <rect x="56" y="36" width="88" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+                            <line x1="74" y1="36" x2="74" y2="45" stroke="#0F172A" stroke-width="2"/>
+                            <line x1="98" y1="36" x2="98" y2="45" stroke="#0F172A" stroke-width="2"/>
+                            <line x1="122" y1="36" x2="122" y2="45" stroke="#0F172A" stroke-width="2"/>
+
+                            <!-- Jeepney Roof & Stripes -->
+                            <path d="M45,53 Q46,45 58,45 L142,45 Q154,45 156,53 Z" fill="#99CC00" stroke="#0F172A" stroke-width="2.2"/>
+                            <rect x="45" y="51" width="111" height="3.5" fill="#FCD116"/>
+                            <rect x="44" y="54.5" width="113" height="4.5" fill="#F00068" stroke="#0F172A" stroke-width="1.8"/>
+
+                            <!-- Passenger Windows -->
+                            <rect x="50" y="59" width="102" height="25" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+                            <rect x="50" y="59" width="5" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+                            <rect x="81" y="59" width="4.5" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+                            <rect x="115" y="59" width="4.5" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+                            <rect x="147" y="59" width="6" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+
+                            <!-- Main Jeepney Body & Hood -->
+                            <path d="M43,83 L153,83 L153,72 L192,76 Q200,78 200,87 L200,107 L43,107 Z" fill="#F00068" stroke="#0F172A" stroke-width="2.3"/>
+
+                            <!-- DYNAMIC KARATULA / SIGNBOARD ON JEEPNEY BODY -->
+                            <rect x="47" y="84" width="96" height="12" rx="2.5" fill="#FCD116" stroke="#0F172A" stroke-width="1.7"/>
+                            <text id="jeepSvgSignboardText" x="95" y="92.5" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="7.2" fill="#0F172A">BYAHENG PPS</text>
+
+                            <!-- Lower Stripes & Windshield -->
+                            <rect x="47" y="97" width="96" height="5" fill="#99CC00"/>
+                            <rect x="47" y="102" width="151" height="5" fill="#0EA5E9"/>
+                            <polygon points="155,76 194,79 194,86 155,84" fill="#0EA5E9" stroke="#0F172A" stroke-width="1.4"/>
+
+                            <!-- Headlight & Bumper -->
+                            <ellipse cx="197" cy="88" rx="3.5" ry="5.5" fill="#FCD116" stroke="#0F172A" stroke-width="1.8"/>
+                            <rect x="40" y="107" width="162" height="6" rx="2" fill="#99CC00" stroke="#0F172A" stroke-width="2"/>
+
+                            <!-- Wheel Arch & Wheels -->
+                            <path d="M62,108 Q86,88 110,108 Z" fill="#F00068" stroke="#FCD116" stroke-width="2"/>
+                            <path d="M62,108 Q86,88 110,108" fill="none" stroke="#0F172A" stroke-width="2"/>
+
+                            <circle cx="86" cy="113" r="14.5" fill="#0F172A"/>
+                            <circle cx="86" cy="113" r="6.8" fill="#E2E8F0"/>
+                            <circle cx="86" cy="113" r="2.2" fill="#0F172A"/>
+
+                            <circle cx="172" cy="113" r="14.5" fill="#0F172A"/>
+                            <circle cx="172" cy="113" r="6.8" fill="#E2E8F0"/>
+                            <circle cx="172" cy="113" r="2.2" fill="#0F172A"/>
                         </svg>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="signboard-title text-xl sm:text-2xl text-slate-900 leading-none">
-                                Byahe ni <span class="text-phBlue">Alvir</span>
-                            </h1>
-                            <span class="px-2.5 py-0.5 rounded-full bg-phRed text-white text-[10px] font-extrabold uppercase tracking-wider">
-                                Palawan Exclusive
-                            </span>
-                        </div>
-                        <p class="text-[11px] font-semibold text-slate-500 mt-1">Custom Palawan Island Calculator · Published Rates · No Hidden Fees</p>
+
+                    <!-- Finish Celebratory Confetti -->
+                    <div id="finishCelebration" class="hidden pointer-events-none absolute inset-0 overflow-hidden">
+                        <span class="confetti-piece absolute right-8 top-0 w-2 h-2 rounded-xs bg-phYellow" style="animation-delay:0s"></span>
+                        <span class="confetti-piece absolute right-14 top-1 w-2 h-2 rounded-full bg-phRed" style="animation-delay:0.25s"></span>
+                        <span class="confetti-piece absolute right-6 top-2 w-2 h-2 rounded-xs bg-phBlue" style="animation-delay:0.5s"></span>
+                        <span class="confetti-piece absolute right-20 top-0 w-2 h-2 rounded-full bg-slate-900" style="animation-delay:0.75s"></span>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="reopenIntro()"
-                        class="px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs font-extrabold text-phBlue flex items-center gap-1.5 transition">
-                        <span>👋</span>
-                        <span>Meet The Owner</span>
-                    </button>
-
-                    <button type="button" id="btnBgm" onclick="toggleBgm()"
-                        class="px-3 py-1.5 rounded-xl border border-amber-300 bg-phYellow/40 hover:bg-phYellow/70 text-xs font-extrabold text-slate-900 flex items-center gap-1.5 transition">
-                        <span id="bgmIcon">🎵</span>
-                        <span id="bgmLabel">Music ON</span>
-                    </button>
-
-                    <button type="button" id="btnSound" onclick="toggleSound()"
-                        class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition">
-                        <span id="soundIcon">🔊</span>
-                        <span id="soundLabel">SFX ON</span>
-                    </button>
-
-                    <div class="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
-                        <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">EN</button>
-                        <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">TL</button>
-                    </div>
-                </div>
+                <!-- Interactive Step Signboards -->
+                <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-0.5"></div>
             </div>
-
-            <!-- 5 Palawan Destination Main Tabs -->
-            <nav id="palawanMainTabs" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pt-1 border-t border-slate-100" aria-label="Palawan Destinations"></nav>
-        </div>
-    </header>
-
-    <!-- Progress Track: Manila (MNL) Start -> Dynamic Jeepney ("BYAHENG ...") -> Destination + Airport Finish Line -->
-    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
-        <div class="premium-card rounded-2xl p-3.5 sm:px-5 relative overflow-hidden">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
-                <div class="flex items-center gap-2">
-                    <span class="signboard-title text-sm text-phBlue" id="routeHeaderLabel">Byaheng Puerto Princesa (PPS)</span>
-                    <span class="hidden sm:inline-block text-[11px] font-semibold text-slate-500" id="routeSubStations"></span>
-                </div>
-                <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">17%</span>
-            </div>
-
-            <div class="relative h-16 flex items-center mb-2">
-                <!-- Start Badge: Manila (MNL) -->
-                <div class="absolute left-0 top-1/2 -translate-y-1/2 flex items-center gap-1.5 bg-phBlue text-white border-2 border-phBlueDark rounded-xl px-2.5 py-1 shadow-xs z-10">
-                    <span class="text-xs">🛫</span>
-                    <div>
-                        <div class="text-[9px] font-bold uppercase tracking-wider text-phYellow leading-none">Start</div>
-                        <div class="signboard-title text-[11px] sm:text-xs leading-tight">Manila (MNL)</div>
-                    </div>
-                </div>
-
-                <!-- Road Track -->
-                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden mx-24 sm:mx-32">
-                    <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 17%"></div>
-                </div>
-
-                <!-- Dynamic Finish Line: Chosen Destination + Airport -->
-                <div id="finishFlag" class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-1.5 bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1 shadow-xs z-10">
-                    <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 rounded-xs border border-slate-900">
-                        <rect width="6" height="6" x="0" y="0" fill="#0F172A"/><rect width="6" height="6" x="6" y="0" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="0" fill="#0F172A"/><rect width="6" height="6" x="18" y="0" fill="#FFFFFF"/>
-                        <rect width="6" height="6" x="0" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="6" fill="#0F172A"/><rect width="6" height="6" x="12" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="6" fill="#0F172A"/>
-                        <rect width="6" height="6" x="0" y="12" fill="#0F172A"/><rect width="6" height="6" x="6" y="12" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="12" fill="#0F172A"/><rect width="6" height="6" x="18" y="12" fill="#FFFFFF"/>
-                        <rect width="6" height="6" x="0" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="18" fill="#0F172A"/><rect width="6" height="6" x="12" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="18" fill="#0F172A"/>
-                    </svg>
-                    <div class="text-right">
-                        <div class="text-[9px] font-extrabold uppercase tracking-wider text-phRed leading-none">Finish Line</div>
-                        <div id="finishAirportLabel" class="signboard-title text-[10px] sm:text-xs text-slate-950 leading-tight">PPS Airport</div>
-                    </div>
-                </div>
-
-                <!-- Moving Jeepney with Dynamic Destination Signboard -->
-                <div id="jeepneyMover" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 ease-out z-20 jeep-bob" style="left: 22%;">
-                    <svg viewBox="0 0 200 116" class="w-24 sm:w-28 h-14 sm:h-16 drop-shadow-md">
-                        <!-- Mini PH Flag -->
-                        <line x1="25" y1="12" x2="25" y2="34" stroke="#0F172A" stroke-width="2.2"/>
-                        <rect x="7" y="12" width="18" height="6" fill="#0038A8" stroke="#0F172A" stroke-width="1"/>
-                        <rect x="7" y="18" width="18" height="6" fill="#CE1126" stroke="#0F172A" stroke-width="1"/>
-                        <polygon points="25,12 16,18 25,24" fill="#FFFFFF"/>
-                        <circle cx="22" cy="18" r="1.4" fill="#FCD116"/>
-
-                        <!-- Top Rack -->
-                        <rect x="34" y="19" width="96" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
-                        <line x1="56" y1="19" x2="56" y2="28" stroke="#0F172A" stroke-width="2"/>
-                        <line x1="82" y1="19" x2="82" y2="28" stroke="#0F172A" stroke-width="2"/>
-                        <line x1="108" y1="19" x2="108" y2="28" stroke="#0F172A" stroke-width="2"/>
-
-                        <!-- Roof -->
-                        <path d="M23,36 Q24,28 36,28 L128,28 Q140,28 142,36 Z" fill="#99CC00" stroke="#0F172A" stroke-width="2.2"/>
-                        <rect x="23" y="34" width="119" height="3.5" fill="#FCD116"/>
-                        <rect x="22" y="37.5" width="121" height="4.5" fill="#F00068" stroke="#0F172A" stroke-width="1.8"/>
-
-                        <!-- Windows -->
-                        <rect x="28" y="42" width="110" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
-                        <rect x="28" y="42" width="5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
-                        <rect x="62" y="42" width="4.5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
-                        <rect x="98" y="42" width="4.5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
-                        <rect x="132" y="42" width="6" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
-
-                        <!-- Body -->
-                        <path d="M21,64 L139,64 L139,54 L178,58 Q186,60 186,68 L186,86 L21,86 Z" fill="#F00068" stroke="#0F172A" stroke-width="2.3"/>
-
-                        <!-- Dynamic Route Signboard on Jeep Side -->
-                        <rect x="25" y="65" width="106" height="11" rx="2.5" fill="#FCD116" stroke="#0F172A" stroke-width="1.7"/>
-                        <text id="jeepSignText" x="78" y="73" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="6.8" fill="#0F172A">BYAHENG PPS</text>
-
-                        <!-- Lower Trim & Windshield -->
-                        <rect x="25" y="77" width="106" height="4" fill="#99CC00"/>
-                        <rect x="25" y="81" width="159" height="5" fill="#0EA5E9"/>
-                        <polygon points="141,58 180,61 180,67 141,65" fill="#0EA5E9" stroke="#0F172A" stroke-width="1.4"/>
-
-                        <!-- Headlight & Bumper -->
-                        <ellipse cx="183" cy="69" rx="3.5" ry="5.5" fill="#99CC00" stroke="#0F172A" stroke-width="1.8"/>
-                        <rect x="18" y="86" width="170" height="6" rx="2" fill="#99CC00" stroke="#0F172A" stroke-width="2"/>
-
-                        <!-- Wheel Arch & Wheels -->
-                        <path d="M38,87 Q62,67 86,87 Z" fill="#F00068" stroke="#FCD116" stroke-width="2"/>
-                        <path d="M38,87 Q62,67 86,87" fill="none" stroke="#0F172A" stroke-width="2"/>
-
-                        <circle cx="62" cy="91" r="14" fill="#0F172A"/>
-                        <circle cx="62" cy="91" r="6.5" fill="#E2E8F0"/>
-                        <circle cx="62" cy="91" r="2" fill="#0F172A"/>
-
-                        <circle cx="158" cy="91" r="14" fill="#0F172A"/>
-                        <circle cx="158" cy="91" r="6.5" fill="#E2E8F0"/>
-                        <circle cx="158" cy="91" r="2" fill="#0F172A"/>
-                    </svg>
-                </div>
-
-                <!-- Finish Celebratory Confetti -->
-                <div id="finishCelebration" class="hidden pointer-events-none absolute inset-0 overflow-hidden">
-                    <span class="confetti-piece absolute right-8 top-0 w-2 h-2 rounded-xs bg-phYellow" style="animation-delay:0s"></span>
-                    <span class="confetti-piece absolute right-14 top-1 w-2 h-2 rounded-full bg-phRed" style="animation-delay:0.25s"></span>
-                    <span class="confetti-piece absolute right-6 top-2 w-2 h-2 rounded-xs bg-phBlue" style="animation-delay:0.5s"></span>
-                    <span class="confetti-piece absolute right-20 top-0 w-2 h-2 rounded-full bg-slate-900" style="animation-delay:0.75s"></span>
-                </div>
-            </div>
-
-            <!-- Interactive Station Step Signboards -->
-            <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-1"></div>
         </div>
     </div>
 
@@ -488,7 +586,7 @@
                 </div>
             </section>
 
-            <!-- Right Column: Interactive Station Step Card -->
+            <!-- Right Column: Interactive Step Card -->
             <section id="stepCard" class="lg:col-span-7 premium-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between"></section>
         </div>
     </main>
@@ -580,18 +678,17 @@
 
     <script>
         // ============================================================
-        // PALAWAN DESTINATIONS DATA (PUBLISHED RATES, NO SUPPLIER NAMES)
+        // PALAWAN DESTINATIONS DATA (CHARM PRICING -₱1 ENDING IN 49/99)
         // ============================================================
         const PALAWAN_DATA = {
             pps: {
                 key: 'pps',
                 tabLabel: 'Puerto Princesa (PPS)',
-                shortName: 'PPS',
+                shortName: 'Puerto Princesa',
                 jeepSign: 'BYAHENG PPS',
-                finishAirport: 'PPS Airport',
-                routeSub: 'Manila (MNL) → Subterranean River → Honda Bay → PPS Airport',
-                envFeePerPax: 150,
-                envFeeNote: '₱150 / pax Puerto Princesa Environmental Fee (paid on-site)',
+                routeSub: 'Manila → Subterranean River → Honda Bay → PPS',
+                envFeePerPax: 149,
+                envFeeNote: '₱149 / pax Puerto Princesa Environmental Fee (paid on-site)',
                 defaultDuration: '3D2N',
                 durations: [
                     { code: '3D2N', label: '3 Days 2 Nights (3D2N)', nights: 2, badge: 'Most Popular', note: 'Ideal for Underground River + Honda Bay or City Tour.' },
@@ -601,26 +698,26 @@
                 accommodations: {
                     budget: {
                         name: 'Budget Accommodation',
-                        perPaxPerNight: 750,
+                        perPaxPerNight: 749,
                         meal: 'Plated Breakfast Included',
                         desc: 'Clean, private air-conditioned room with private toilet & bath in PPS city center.'
                     },
                     midrange: {
                         name: 'Midrange Accommodation',
-                        perPaxPerNight: 1450,
+                        perPaxPerNight: 1449,
                         meal: 'Buffet Breakfast Included',
                         desc: 'Upgraded hotel stay with pool/garden access, private bath, and prime city location.'
                     }
                 },
                 transfers: [
-                    { id: 'pps_rt_airport', name: 'Roundtrip PPS Airport ↔ City Hotel Van Transfer', pricePerPax: 400, defaultSelected: true },
-                    { id: 'pps_ow_airport', name: 'One-Way PPS Airport Transfer', pricePerPax: 200, defaultSelected: false }
+                    { id: 'pps_rt_airport', name: 'Roundtrip PPS Airport ↔ City Hotel Van Transfer', pricePerPax: 399, defaultSelected: true },
+                    { id: 'pps_ow_airport', name: 'One-Way PPS Airport Transfer', pricePerPax: 199, defaultSelected: false }
                 ],
                 tours: [
                     {
                         id: 'pps_ur',
                         name: 'Underground River Joiner Tour',
-                        pricePerPax: 2300,
+                        pricePerPax: 2299,
                         badge: 'Must-Do',
                         inclusions: 'Buffet lunch, RT air-conditioned van, motorized boat, audio guide, licensed guide & permit.',
                         defaultSelected: true
@@ -628,7 +725,7 @@
                     {
                         id: 'pps_hondabay',
                         name: 'Honda Bay Island Hopping (Cowrie, Luli & Starfish)',
-                        pricePerPax: 1600,
+                        pricePerPax: 1599,
                         badge: 'Island Hopping',
                         inclusions: 'Picnic lunch, motorized boat, cottage rental, licensed guide & RT van transfer.',
                         defaultSelected: true
@@ -636,7 +733,7 @@
                     {
                         id: 'pps_city',
                         name: 'Puerto Princesa Half-Day City Tour',
-                        pricePerPax: 750,
+                        pricePerPax: 749,
                         badge: 'City Highlights',
                         inclusions: 'Cathedral, Plaza Cuartel, Mitra’s Ranch, Baker’s Hill, Binuatan, van & entrance fees.',
                         defaultSelected: false
@@ -644,7 +741,7 @@
                     {
                         id: 'pps_firefly',
                         name: 'Firefly Watching with Buffet Dinner',
-                        pricePerPax: 1100,
+                        pricePerPax: 1099,
                         badge: 'Evening Tour',
                         inclusions: 'Buffet dinner, paddle boat transfer, licensed guide & RT van transfer.',
                         defaultSelected: false
@@ -662,39 +759,38 @@
                 tabLabel: 'Coron',
                 shortName: 'Coron',
                 jeepSign: 'BYAHENG CORON',
-                finishAirport: 'Coron Airport (USU)',
-                routeSub: 'Manila (MNL) → Kayangan Lake → Twin Lagoon → Coron Airport (USU)',
-                envFeePerPax: 200,
-                envFeeNote: '₱200 / pax Coron Environmental Fee (paid on-site)',
+                routeSub: 'Manila → Kayangan Lake → Twin Lagoon → Coron',
+                envFeePerPax: 199,
+                envFeeNote: '₱199 / pax Coron Environmental Fee (paid on-site)',
                 defaultDuration: '3D2N',
                 durations: [
-                    { code: '3D2N', label: '3 Days 2 Nights (3D2N)', nights: 2, badge: 'Starts ₱2,900/pax', note: 'Great for Super Ultimate or Tour A + Town Tour.' },
+                    { code: '3D2N', label: '3 Days 2 Nights (3D2N)', nights: 2, badge: 'Starts ₱2,899/pax', note: 'Great for Super Ultimate or Tour A + Town Tour.' },
                     { code: '4D3N', label: '4 Days 3 Nights (4D3N)', nights: 3, badge: 'Best Value', note: 'Covers Super Ultimate + Island Escapade / Reefs & Wrecks.' },
                     { code: '5D4N', label: '5 Days 4 Nights (5D4N)', nights: 4, badge: '', note: 'Complete Coron lagoons, beaches, wrecks & Calauit Safari.' }
                 ],
                 accommodations: {
                     budget: {
                         name: 'Budget Accommodation',
-                        perPaxPerNight: 600,
+                        perPaxPerNight: 599,
                         meal: 'Plated Breakfast Included',
                         desc: 'Cozy private air-conditioned room with private toilet & bath near Coron town proper.'
                     },
                     midrange: {
                         name: 'Midrange Accommodation',
-                        perPaxPerNight: 1250,
+                        perPaxPerNight: 1249,
                         meal: 'Buffet Breakfast Included',
                         desc: 'Garden-view midrange hotel with swimming pool, private bath & daily buffet breakfast.'
                     }
                 },
                 transfers: [
-                    { id: 'coron_rt_usu', name: 'Roundtrip Busuanga Airport (USU) ↔ Coron Town Van', pricePerPax: 500, defaultSelected: true },
-                    { id: 'coron_ow_usu', name: 'One-Way Busuanga Airport (USU) Van Transfer', pricePerPax: 250, defaultSelected: false }
+                    { id: 'coron_rt_usu', name: 'Roundtrip Busuanga Airport (USU) ↔ Coron Town Van', pricePerPax: 499, defaultSelected: true },
+                    { id: 'coron_ow_usu', name: 'One-Way Busuanga Airport (USU) Van Transfer', pricePerPax: 249, defaultSelected: false }
                 ],
                 tours: [
                     {
                         id: 'coron_ultimate',
                         name: 'Coron Super Ultimate Joiner Tour',
-                        pricePerPax: 1800,
+                        pricePerPax: 1799,
                         badge: 'Most Popular',
                         inclusions: 'Kayangan Lake, Twin Lagoon, Barracuda Lake, Skeleton Wreck, Siete Pecados, buffet lunch & boat.',
                         defaultSelected: true
@@ -702,7 +798,7 @@
                     {
                         id: 'coron_tour_a',
                         name: 'Coron Island Tour A',
-                        pricePerPax: 1200,
+                        pricePerPax: 1199,
                         badge: 'Classic',
                         inclusions: 'Kayangan Lake, Green Lagoon, Quin Reef, CYC Beach, Las Islas de Coral, buffet lunch & boat.',
                         defaultSelected: false
@@ -710,7 +806,7 @@
                     {
                         id: 'coron_escapade',
                         name: 'Coron Island Escapade Tour',
-                        pricePerPax: 1700,
+                        pricePerPax: 1699,
                         badge: 'White Sand Beaches',
                         inclusions: 'Malcapuya Island, Banana Island, Bulog Dos Sandbar, buffet lunch & boat transfer.',
                         defaultSelected: true
@@ -718,7 +814,7 @@
                     {
                         id: 'coron_wrecks',
                         name: 'Coron Reefs & Wrecks Joiner Tour',
-                        pricePerPax: 1600,
+                        pricePerPax: 1599,
                         badge: 'Snorkeling',
                         inclusions: 'Pass Island, Lusong Gunboat Shipwreck, Coral Garden, buffet lunch & boat transfer.',
                         defaultSelected: false
@@ -726,7 +822,7 @@
                     {
                         id: 'coron_town',
                         name: 'Coron Town Tour + Maquinit Hot Spring',
-                        pricePerPax: 850,
+                        pricePerPax: 849,
                         badge: 'Half-Day',
                         inclusions: 'Mt. Tapyas Viewdeck, Maquinit Hot Spring, Town Plaza, Lualhati Park, van & entrance fees.',
                         defaultSelected: false
@@ -744,10 +840,9 @@
                 tabLabel: 'El Nido',
                 shortName: 'El Nido',
                 jeepSign: 'BYAHENG EL NIDO',
-                finishAirport: 'El Nido Airport (ENI)',
-                routeSub: 'Manila (MNL) → Big Lagoon → Secret Beach → El Nido Airport (ENI)',
-                envFeePerPax: 400,
-                envFeeNote: '₱400 / pax El Nido Eco-Tourism Development Fee + ₱200 / pax Lagoon Fee (Tour A)',
+                routeSub: 'Manila → Big Lagoon → Secret Beach → El Nido',
+                envFeePerPax: 399,
+                envFeeNote: '₱399 / pax El Nido Eco-Tourism Fee + ₱199 / pax Lagoon Fee (Tour A)',
                 defaultDuration: '4D3N',
                 durations: [
                     { code: '3D2N', label: '3 Days 2 Nights (3D2N)', nights: 2, badge: 'Quick Escape', note: 'Best if flying direct MNL ↔ ENI (Tour A or Tour C).' },
@@ -757,26 +852,26 @@
                 accommodations: {
                     budget: {
                         name: 'Budget Accommodation',
-                        perPaxPerNight: 850,
+                        perPaxPerNight: 849,
                         meal: 'Plated Breakfast Included',
                         desc: 'Clean, private air-conditioned room with private bath in El Nido Town / Corong-Corong.'
                     },
                     midrange: {
                         name: 'Midrange Accommodation',
-                        perPaxPerNight: 1650,
+                        perPaxPerNight: 1649,
                         meal: 'Buffet Breakfast Included',
                         desc: 'Boutique midrange hotel near beachfront/town with pool, private bath & buffet breakfast.'
                     }
                 },
                 transfers: [
-                    { id: 'eni_rt_lio', name: 'Roundtrip El Nido Lio Airport (ENI) ↔ Town Hotel Transfer', pricePerPax: 600, defaultSelected: true },
-                    { id: 'eni_rt_pps_van', name: 'Roundtrip Puerto Princesa (PPS) ↔ El Nido Joiner Van', pricePerPax: 1400, defaultSelected: false }
+                    { id: 'eni_rt_lio', name: 'Roundtrip El Nido Lio Airport (ENI) ↔ Town Hotel Transfer', pricePerPax: 599, defaultSelected: true },
+                    { id: 'eni_rt_pps_van', name: 'Roundtrip Puerto Princesa (PPS) ↔ El Nido Joiner Van', pricePerPax: 1399, defaultSelected: false }
                 ],
                 tours: [
                     {
                         id: 'eni_tour_a',
                         name: 'El Nido Tour A (Lagoons & Beaches)',
-                        pricePerPax: 1200,
+                        pricePerPax: 1199,
                         badge: 'Top Pick',
                         inclusions: 'Big Lagoon, Secret Lagoon, Shimizu Island, Seven Commandos Beach, buffet lunch & boat.',
                         defaultSelected: true
@@ -784,7 +879,7 @@
                     {
                         id: 'eni_tour_c',
                         name: 'El Nido Tour C (Hidden Beaches & Shrines)',
-                        pricePerPax: 1400,
+                        pricePerPax: 1399,
                         badge: 'Must-Do',
                         inclusions: 'Helicopter Island, Matinloc Shrine, Secret Beach, Star Beach, Hidden Beach & buffet lunch.',
                         defaultSelected: true
@@ -792,7 +887,7 @@
                     {
                         id: 'eni_tour_b',
                         name: 'El Nido Tour B (Caves & Sandbars)',
-                        pricePerPax: 1300,
+                        pricePerPax: 1299,
                         badge: 'Scenic',
                         inclusions: 'Snake Island Sandbar, Pinagbuyutan Island, Cudugnon Cave, Cathedral Cave & buffet lunch.',
                         defaultSelected: false
@@ -800,7 +895,7 @@
                     {
                         id: 'eni_inland',
                         name: 'El Nido Inland Tour (Nacpan & Las Cabanas)',
-                        pricePerPax: 950,
+                        pricePerPax: 949,
                         badge: 'Sunset Chill',
                         inclusions: 'Nacpan Twin Beach, Lio Beach, Las Cabanas Sunset, air-conditioned van & entrance fees.',
                         defaultSelected: false
@@ -818,26 +913,25 @@
                 tabLabel: 'Balabac',
                 shortName: 'Balabac',
                 jeepSign: 'BYAHENG BALABAC',
-                finishAirport: 'Balabac (via PPS Airport)',
-                routeSub: 'Manila (MNL) → PPS Airport → Buliluyan Port → Balabac Islands',
+                routeSub: 'Manila → Buliluyan Port → Onuk Island → Balabac',
                 envFeePerPax: 0,
                 envFeeNote: 'Environmental, entrance & cottage fees already included in Balabac All-In Package',
                 defaultDuration: '5D4N',
                 durations: [
-                    { code: '5D4N', label: '5 Days 4 Nights (5D4N) All-In Package', nights: 4, badge: 'Published Package ₱14,500', note: 'Complete Balabac expedition via Puerto Princesa (PPS).' }
+                    { code: '5D4N', label: '5 Days 4 Nights (5D4N) All-In Package', nights: 4, badge: 'Published Package ₱14,499', note: 'Complete Balabac expedition via Puerto Princesa.' }
                 ],
                 accommodations: {
                     budget: {
                         name: 'Budget Accommodation (2N Camp Sebaring + 2N Town Stay)',
                         perPaxPerNight: 0,
                         meal: 'Full-Board Expedition Meals Included',
-                        desc: 'Included in the ₱14,500/pax 5D4N package: beachfront tent camping + fan/AC town room.'
+                        desc: 'Included in the ₱14,499/pax 5D4N package: beachfront tent camping + fan/AC town room.'
                     },
                     midrange: {
                         name: 'Midrange Accommodation Upgrade (Private AC Town Room)',
-                        perPaxPerNight: 550,
+                        perPaxPerNight: 549,
                         meal: 'Full-Board Meals + Upgraded Town Stay',
-                        desc: 'Upgraded air-conditioned private room during town nights (+₱550/pax/night).'
+                        desc: 'Upgraded air-conditioned private room during town nights (+₱549/pax/night).'
                     }
                 },
                 transfers: [
@@ -847,7 +941,7 @@
                     {
                         id: 'bal_5d4n_pkg',
                         name: '5D4N Balabac Island Hopping Expedition (All-In)',
-                        pricePerPax: 14500,
+                        pricePerPax: 14499,
                         badge: 'All-In Published Rate',
                         inclusions: 'Onuk Island, Candaraman Sandbar, Punta Sebaring, Canimeran, Sicsican, Patonggong, meals, fees & insurance.',
                         defaultSelected: true
@@ -865,10 +959,9 @@
                 tabLabel: 'Port Barton',
                 shortName: 'Port Barton',
                 jeepSign: 'BYAHENG PORT BARTON',
-                finishAirport: 'Port Barton (via PPS Airport)',
-                routeSub: 'Manila (MNL) → PPS Airport → San Vicente → Port Barton',
-                envFeePerPax: 200,
-                envFeeNote: '₱200 / pax San Vicente / Port Barton Eco-Tourism Fee (paid on-site)',
+                routeSub: 'Manila → San Vicente → Port Barton',
+                envFeePerPax: 199,
+                envFeeNote: '₱199 / pax San Vicente / Port Barton Eco-Tourism Fee (paid on-site)',
                 defaultDuration: '4D3N',
                 durations: [
                     { code: '3D2N', label: '3 Days 2 Nights (3D2N)', nights: 2, badge: 'Chill Escape', note: 'Includes Tour A island hopping & White Beach sunset.' },
@@ -878,26 +971,26 @@
                 accommodations: {
                     budget: {
                         name: 'Budget Accommodation',
-                        perPaxPerNight: 800,
+                        perPaxPerNight: 799,
                         meal: 'Plated Breakfast Included',
                         desc: 'Cozy private air-conditioned room with private bath near Port Barton beach.'
                     },
                     midrange: {
                         name: 'Midrange Accommodation',
-                        perPaxPerNight: 1500,
+                        perPaxPerNight: 1499,
                         meal: 'Buffet / Plated Breakfast Included',
                         desc: 'Beachfront / garden midrange resort stay with private bath & serene vibe.'
                     }
                 },
                 transfers: [
-                    { id: 'pb_rt_pps', name: 'Roundtrip Puerto Princesa (PPS) ↔ Port Barton Joiner Van', pricePerPax: 1100, defaultSelected: true },
-                    { id: 'pb_ow_pps', name: 'One-Way PPS ↔ Port Barton Joiner Van', pricePerPax: 550, defaultSelected: false }
+                    { id: 'pb_rt_pps', name: 'Roundtrip Puerto Princesa (PPS) ↔ Port Barton Joiner Van', pricePerPax: 1099, defaultSelected: true },
+                    { id: 'pb_ow_pps', name: 'One-Way PPS ↔ Port Barton Joiner Van', pricePerPax: 549, defaultSelected: false }
                 ],
                 tours: [
                     {
                         id: 'pb_tour_a',
                         name: 'Port Barton Island Hopping Tour A (Turtle Spot & Sandbars)',
-                        pricePerPax: 1300,
+                        pricePerPax: 1299,
                         badge: 'Most Popular',
                         inclusions: 'Twin Reef, Turtle Sanctuary, Maxima Island, Exotic Island, Starfish Sandbar, buffet lunch & boat.',
                         defaultSelected: true
@@ -905,7 +998,7 @@
                     {
                         id: 'pb_tour_b',
                         name: 'Port Barton Island Hopping Tour B',
-                        pricePerPax: 1300,
+                        pricePerPax: 1299,
                         badge: 'Coral Gardens',
                         inclusions: 'Paradise Island, Aquarium Reef, Bigaho Falls, Albaguen Island, buffet lunch & boat.',
                         defaultSelected: false
@@ -913,7 +1006,7 @@
                     {
                         id: 'pb_whitebeach',
                         name: 'White Beach & Coconut Beach Boat / Land Hop',
-                        pricePerPax: 650,
+                        pricePerPax: 649,
                         badge: 'Chill Afternoon',
                         inclusions: 'Roundtrip boat/transport, beach cottage access & free sunset lounge time.',
                         defaultSelected: false
@@ -927,12 +1020,12 @@
             }
         };
 
-        // Shared Gear Rentals (Published Rates, NO GoPro)
+        // Shared Gear Rentals (Charm Pricing -₱1, NO GoPro)
         const GEAR_RENTALS = [
             {
                 id: 'mask_snorkel',
                 name: 'Mask & Snorkel Set',
-                price: 150,
+                price: 149,
                 unit: 'per pax / day',
                 note: 'Valid for the whole duration of the tour',
                 perPax: true
@@ -940,7 +1033,7 @@
             {
                 id: 'aqua_shoes',
                 name: 'Aqua Shoes',
-                price: 150,
+                price: 149,
                 unit: 'per pax / day',
                 note: 'Recommended for rocky coral shores & sandbars',
                 perPax: true
@@ -948,7 +1041,7 @@
             {
                 id: 'kayak_2seater',
                 name: 'Two-Seater Kayak',
-                price: 1200,
+                price: 1199,
                 unit: 'per boat / day',
                 note: 'Brought onto the boat during the tour',
                 perPax: false
@@ -956,7 +1049,7 @@
             {
                 id: 'kayak_clear',
                 name: 'Clear Kayak (Crystal)',
-                price: 1500,
+                price: 1499,
                 unit: 'per boat / day',
                 note: 'Brought onto the boat during the tour',
                 perPax: false
@@ -969,16 +1062,17 @@
             accessType: 'friend',
             referrerName: '',
             lang: 'en',
-            activeDest: 'pps', // Default active tab: Puerto Princesa (PPS)
-            step: 1,
+            activeDest: 'pps',
+            step: 1, // 1: Total Pax, 2: Breakdown, 3: Rooms, 4: Room Assignment (>3 pax), 5: Days & Nights, 6: Accommodation, 7: Tours & Transfers, 8: Gear Rentals, 9: Summary
             totalPax: 2,
             adults: 2,
             seniors: 0,
             teens: 0,
             children: 0,
             rooms: 1,
+            roomSetup: [],
             duration: '3D2N',
-            accomTier: 'budget', // 'budget' or 'midrange'
+            accomTier: 'budget',
             selectedTours: ['pps_ur', 'pps_hondabay'],
             selectedTransfers: ['pps_rt_airport'],
             selectedGears: [],
@@ -1065,8 +1159,8 @@
             if (label) label.textContent = state.bgmEnabled ? 'Music ON' : 'Music OFF';
             if (btn) {
                 btn.className = state.bgmEnabled
-                    ? 'px-3 py-1.5 rounded-xl border border-amber-300 bg-phYellow/40 hover:bg-phYellow/70 text-xs font-extrabold text-slate-900 flex items-center gap-1.5 transition'
-                    : 'px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-500 flex items-center gap-1.5 transition';
+                    ? 'px-2.5 sm:px-3 py-1.5 rounded-xl border border-amber-300 bg-phYellow/40 hover:bg-phYellow/70 text-xs font-extrabold text-slate-900 flex items-center gap-1.5 transition'
+                    : 'px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-500 flex items-center gap-1.5 transition';
             }
 
             if (ytReady && ytPlayer) {
@@ -1084,60 +1178,96 @@
         const I18N = {
             en: {
                 steps: [
-                    '1. Pax & Rooms',
-                    '2. Days & Nights',
-                    '3. Accommodation',
-                    '4. Tours & Transfers',
-                    '5. Gear Rentals',
-                    '6. Summary & Quote'
+                    '1. Total Pax',
+                    '2. Breakdown',
+                    '3. Rooms',
+                    '4. Room Setup',
+                    '5. Days & Nights',
+                    '6. Stay Tier',
+                    '7. Tours & Van',
+                    '8. Gear Rentals',
+                    '9. Summary'
                 ],
-                s1Title: '1. How many travelers & rooms?',
-                s1Sub: 'Set your total headcount and preferred room count.',
-                s2Title: '2. Choose your trip duration (Days & Nights)',
-                s2Sub: 'Select how many days and nights you want to explore.',
-                s3Title: '3. Select Accommodation Tier',
-                s3Sub: 'All rooms are private, air-conditioned, with private toilet & bath.',
-                s4Title: '4. Pick Island Tours & Airport Transfers',
-                s4Sub: 'Customize your published-rate joiner tours and transfers.',
-                s5Title: '5. Optional Swimming Gear & Kayak Rentals',
-                s5Sub: 'Add snorkel gear or kayaks for your island hopping tours.',
-                s6Title: '6. Exclusions, Reminders & Final Summary',
+                paxTitle: '1. How many travelers in total?',
+                paxSub: 'Overall count including children, teens, adults, and seniors.',
+                classTitle: '2. Traveler classification',
+                classSub: 'Must match your total from Step 1 (',
+                classMismatch: 'Does not match Step 1 yet! Total must be exact.',
+                adults: 'Adults (18–59)',
+                seniors: 'Seniors (60+)',
+                teens: 'Teens (13–17)',
+                children: 'Children / Infant (12 & below)',
+                roomsTitle: '3. How many rooms do you need?',
+                roomsSub: 'For more than 3 pax, minimum of 1 room or 2+ rooms.',
+                setupTitle: '4. Room Arrangement Setup',
+                setupSub: 'Click + in each room to assign who stays together (Starts at 0).',
+                setupGuide: 'Please assign all Adults, Seniors, Teens, and Children/Infant into rooms before clicking Next.',
+                clearRooms: 'Reset to 0',
+                autoArrange: 'Auto-Assign',
+                remaining: 'Remaining to assign',
+                durTitle: '5. Choose your trip duration (Days & Nights)',
+                durSub: 'Select how many days and nights you want to explore.',
+                stayTitle: '6. Select Accommodation Tier',
+                staySub: 'All rooms are private, air-conditioned, with private toilet & bath.',
+                toursTitle: '7. Pick Island Tours & Airport Transfers',
+                toursSub: 'Customize your published-rate joiner tours and transfers.',
+                gearTitle: '8. Optional Swimming Gear & Kayak Rentals',
+                gearSub: 'Add snorkel gear or kayaks for your island hopping tours.',
+                summaryTitle: '9. Exclusions, Reminders & Final Summary',
                 agreeBtn: 'Open Quotation Summary',
                 needAgree: 'Please check all 3 reminders above to unlock your Palawan quotation receipt.',
                 screenshotTip: 'Screenshot this page and send to Alvir.',
                 copyBtn: 'Copy Summary',
                 copied: 'Summary copied!',
                 back: 'Back',
-                next: 'Next Station',
+                next: 'Next',
                 reset: 'Reset'
             },
             tl: {
                 steps: [
-                    '1. Pax at Kwarto',
-                    '2. Days at Nights',
-                    '3. Accommodation',
-                    '4. Tours at Transfers',
-                    '5. Gear Rentals',
-                    '6. Summary at Presyo'
+                    '1. Ilan Lahat',
+                    '2. Klasipikasyon',
+                    '3. Kwarto',
+                    '4. Room Setup',
+                    '5. Days & Nights',
+                    '6. Stay Tier',
+                    '7. Tours & Van',
+                    '8. Gear Rentals',
+                    '9. Summary'
                 ],
-                s1Title: '1. Ilan lahat ang babyahe at kwarto?',
-                s1Sub: 'I-set ang overall headcount at bilang ng kwarto.',
-                s2Title: '2. Piliin ang tagal ng byahe (Days & Nights)',
-                s2Sub: 'Piliin kung ilang araw at gabi ang gusto ninyong stay.',
-                s3Title: '3. Pumili ng Accommodation Tier',
-                s3Sub: 'Lahat ng kwarto ay private room, air-conditioned, at may sariling CR.',
-                s4Title: '4. Piliin ang Island Tours at Airport Transfers',
-                s4Sub: 'I-customize ang published-rate joiner tours at transfers.',
-                s5Title: '5. Optional Swimming Gear at Kayak Rentals',
-                s5Sub: 'Magdagdag ng snorkel set o kayak para sa island hopping tours.',
-                s6Title: '6. Exclusions, Paalala at Final Summary',
+                paxTitle: '1. Ilan lahat ang babyahe?',
+                paxSub: 'Overall headcount kasama ang bata, teens, adults, at seniors.',
+                classTitle: '2. Klasipikasyon ng mga babyahe',
+                classSub: 'Dapat eksaktong mag-match sa sinelect mo sa Step 1 (',
+                classMismatch: 'Hindi pa tugma sa Step 1! Kailangang eksakto ang kabuuan.',
+                adults: 'Adults (18–59)',
+                seniors: 'Seniors (60+)',
+                teens: 'Teens (13–17)',
+                children: 'Children / Infant (12 & below)',
+                roomsTitle: '3. Ilan ang kwartong kailangan?',
+                roomsSub: 'Kapag more than 3 pax, minimum of 1 room o pwedeng 2+ rooms.',
+                setupTitle: '4. Room Arrangement Setup',
+                setupSub: 'I-click ang + sa bawat kwarto para i-assign kung sino ang magkakasama (Default: 0).',
+                setupGuide: 'I-assign lahat ng Adults, Seniors, Teens, at Children/Infant sa mga kwarto bago mag-Next.',
+                clearRooms: 'I-reset sa 0',
+                autoArrange: 'Auto-Assign',
+                remaining: 'Kailangan pang i-assign',
+                durTitle: '5. Piliin ang tagal ng byahe (Days & Nights)',
+                durSub: 'Piliin kung ilang araw at gabi ang gusto ninyong stay.',
+                stayTitle: '6. Pumili ng Accommodation Tier',
+                staySub: 'Lahat ng kwarto ay private room, air-conditioned, at may sariling CR.',
+                toursTitle: '7. Piliin ang Island Tours at Airport Transfers',
+                toursSub: 'I-customize ang published-rate joiner tours at transfers.',
+                gearTitle: '8. Optional Swimming Gear at Kayak Rentals',
+                gearSub: 'Magdagdag ng snorkel set o kayak para sa island hopping tours.',
+                summaryTitle: '9. Exclusions, Paalala at Final Summary',
                 agreeBtn: 'Buksan ang Quotation Summary',
                 needAgree: 'I-check muna ang lahat ng 3 paalala sa itaas bago lumabas ang quotation receipt.',
                 screenshotTip: 'Screenshot this page and send to Alvir.',
                 copyBtn: 'Kopyahin ang Summary',
                 copied: 'Na-copy na ang summary!',
                 back: 'Back',
-                next: 'Next Station',
+                next: 'Next',
                 reset: 'Reset'
             }
         };
@@ -1146,7 +1276,24 @@
         function currentDest() { return PALAWAN_DATA[state.activeDest]; }
         function formatPeso(num) { return '₱' + Math.round(num).toLocaleString('en-PH'); }
 
-        // Select Main Palawan Tab from Header
+        // Ensure final computed totals also end in 49 or 99
+        function toCharmPrice(val) {
+            const rounded = Math.round(val);
+            if (rounded <= 0) return 0;
+            const mod = rounded % 100;
+            if (mod === 49 || mod === 99) return rounded;
+            if (mod === 50 || mod === 0) return rounded - 1;
+            const base = Math.floor(rounded / 100) * 100;
+            return mod < 50 ? Math.max(49, base + 49) : base + 99;
+        }
+
+        function hasRoomSetupStep() { return state.totalPax > 3; }
+
+        function getActiveSteps() {
+            const all = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            return hasRoomSetupStep() ? all : all.filter(s => s !== 4);
+        }
+
         function selectPalawanDest(destKey) {
             if (!PALAWAN_DATA[destKey]) return;
             ensureBgmPlaying();
@@ -1159,19 +1306,18 @@
             state.selectedGears = [];
             state.slideIndex = 0;
             state.step = 1;
-            sfxJeepStep();
             triggerWildlifeTransition();
             render();
         }
 
-        // Price Calculation Engine
+        // Price Calculation Engine (All base rates & final estimates end in 49/99)
         function calculateQuote() {
             const d = currentDest();
             const durObj = d.durations.find(x => x.code === state.duration) || d.durations[0];
             const nights = durObj ? durObj.nights : 2;
             const accom = d.accommodations[state.accomTier] || d.accommodations.budget;
 
-            const accomPerPax = accom.perPaxPerNight * nights;
+            const accomPerPax = accom.perPaxPerNight > 0 ? toCharmPrice(accom.perPaxPerNight * nights) : 0;
             const toursPerPax = d.tours
                 .filter(tour => state.selectedTours.includes(tour.id))
                 .reduce((sum, tour) => sum + tour.pricePerPax, 0);
@@ -1190,9 +1336,10 @@
                 }
             });
 
-            const baseGroupTotal = (accomPerPax + toursPerPax + transfersPerPax) * state.totalPax;
-            const grandTotal = baseGroupTotal + gearTotalGroup;
-            const perPaxEstimate = state.totalPax > 0 ? Math.round(grandTotal / state.totalPax) : 0;
+            const rawGroupTotal = ((accomPerPax + toursPerPax + transfersPerPax) * state.totalPax) + gearTotalGroup;
+            const grandTotal = rawGroupTotal > 0 ? toCharmPrice(rawGroupTotal) : 0;
+            const rawPerPax = state.totalPax > 0 ? Math.round(grandTotal / state.totalPax) : 0;
+            const perPaxEstimate = rawPerPax > 0 ? toCharmPrice(rawPerPax) : 0;
 
             return {
                 nights,
@@ -1245,6 +1392,7 @@
             `;
         }
 
+        // 3-Step Onboarding (Step 1: Welcome, Step 2: Referral + Thank-You Gift Card, Step 3: Meet the Owner with 1000034697.jpg)
         function renderOnboarding() {
             const overlay = document.getElementById('onboardingOverlay');
             const box = document.getElementById('onboardingBox');
@@ -1265,10 +1413,10 @@
                             <div class="w-1/2 bg-phRed"></div>
                         </div>
                         <span class="inline-block px-3 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
-                            BYAHE NI ALVIR · PALAWAN EXCLUSIVE
+                            WELCOME · 1 OF 3
                         </span>
                         <h2 class="signboard-title text-2xl sm:text-3xl text-white mt-2.5 leading-snug">
-                            Welcome to Your Palawan Trip Calculator!
+                            Welcome to Byahe ni Alvir — Palawan Exclusive!
                         </h2>
                         <p class="text-xs text-blue-200 font-semibold mt-1">
                             Coron · El Nido · Puerto Princesa · Balabac · Port Barton
@@ -1301,88 +1449,210 @@
                     </div>
 
                     <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-slate-500">Step 1 of 2 · Welcome</span>
+                        <span class="text-xs font-bold text-slate-500">Step 1 of 3 · Welcome</span>
                         <button type="button" onclick="nextIntroStep()"
                             class="px-6 py-2.5 rounded-2xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
-                            Next →
+                            OK →
                         </button>
                     </div>
                 `;
                 return;
             }
 
-            const isFriend = state.accessType === 'friend';
-            const canProceed = isFriend || state.referrerName.trim().length > 0;
-            box.className = 'modal-pop w-full max-w-xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
+            if (state.introStep === 2) {
+                const isFriend = state.accessType === 'friend';
+                const canProceed = isFriend || state.referrerName.trim().length > 0;
+                box.className = 'modal-pop w-full max-w-xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
+                box.innerHTML = `
+                    <div class="bg-gradient-to-r from-phBlue via-phBlueDark to-phBlue text-white px-6 py-5 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 flex">
+                            <div class="w-1/2 bg-phRed"></div>
+                            <div class="w-1/2 bg-phYellow"></div>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
+                            EXCLUSIVE ACCESS · 2 OF 3
+                        </span>
+                        <h2 class="signboard-title text-2xl sm:text-3xl text-white mt-2.5 leading-snug">
+                            Private Booking for Friends &amp; Referrals
+                        </h2>
+                        <p class="text-xs text-blue-200 font-semibold mt-1">
+                            Exclusive booking access for my friends, personal circle, and referrals.
+                        </p>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="setAccessType('friend')"
+                                class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${isFriend ? 'border-phBlue bg-blue-50/70' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
+                                ${checkIconSvg(isFriend ? 'bg-phBlue' : 'bg-slate-200', isFriend ? '#FFFFFF' : '#64748B')}
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Direct Friend of Alvir</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Personal friend or direct contact</div>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="setAccessType('referral')"
+                                class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${!isFriend ? 'border-phRed bg-red-50/60' : 'border-slate-200 bg-white hover:border-phRed/40'}">
+                                ${checkIconSvg(!isFriend ? 'bg-phRed' : 'bg-slate-200', !isFriend ? '#FFFFFF' : '#64748B')}
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Friend of a Friend / Referral</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Referred by a mutual friend</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <label for="referrerInput" class="block text-xs sm:text-sm font-extrabold text-slate-900">
+                                Who referred you to me?
+                                <span class="font-medium text-slate-500 text-xs">
+                                    ${isFriend ? '(Optional if direct friend)' : '(Required)'}
+                                </span>
+                            </label>
+                            <input id="referrerInput" type="text"
+                                value="${state.referrerName.replace(/"/g, '&quot;')}"
+                                oninput="updateReferrerName(this.value)"
+                                placeholder="Enter your friend's name here..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:border-phBlue" />
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50/70 to-blue-50 border border-amber-200 flex items-center gap-3.5">
+                            <svg viewBox="0 0 96 76" class="w-20 h-16 shrink-0">
+                                <path class="eye-sparkle" d="M16,16 L18,21 L23,23 L18,25 L16,30 L14,25 L9,23 L14,21 Z" fill="#FCD116"/>
+                                <path class="eye-sparkle" style="animation-delay:0.35s" d="M80,14 L82,18 L86,20 L82,22 L80,26 L78,22 L74,20 L78,18 Z" fill="#FCD116"/>
+                                <circle class="eye-sparkle" style="animation-delay:0.2s" cx="24" cy="54" r="2.2" fill="#0038A8"/>
+                                <circle cx="44" cy="42" r="22" fill="#FDE68A" stroke="#0F172A" stroke-width="2"/>
+                                <path d="M23,36 Q32,18 44,20 Q56,18 65,36 Q54,28 44,30 Q34,28 23,36 Z" fill="#1E293B"/>
+                                <path d="M33,40 Q37,35 41,40" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                <path d="M47,40 Q51,35 55,40" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                <ellipse class="blush-cheek" cx="31" cy="46" rx="4.5" ry="2.6" fill="#FB7185"/>
+                                <ellipse class="blush-cheek" cx="57" cy="46" rx="4.5" ry="2.6" fill="#FB7185"/>
+                                <path d="M39,49 Q44,54 49,49" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                <g class="heart-beat">
+                                    <path d="M74,44 C74,38 66,35 63,41 C60,35 52,38 52,44 C52,51 63,58 63,58 C63,58 74,51 74,44 Z"
+                                        fill="#CE1126" stroke="#FFFFFF" stroke-width="1.5"/>
+                                </g>
+                            </svg>
+                            <p class="text-xs font-bold text-slate-800 leading-relaxed">
+                                If someone referred you to me, your friend will receive a <span class="text-phRed font-extrabold">special gift</span> as my thank-you for connecting us!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <button type="button" onclick="prevIntroStep()"
+                            class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100">
+                            ← Back
+                        </button>
+                        <button type="button" id="introStep2OkBtn" ${canProceed ? '' : 'disabled'} onclick="nextIntroStep()"
+                            class="px-6 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition ${canProceed ? 'bg-phBlue hover:bg-phBlueDark text-white shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                            OK →
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // STEP 3 OF 3: MEET THE OWNER WITH 1000034697.jpg
+            box.className = 'modal-pop w-full max-w-4xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
             box.innerHTML = `
-                <div class="bg-gradient-to-r from-phBlue via-phBlueDark to-phBlue text-white px-6 py-5 relative overflow-hidden">
-                    <div class="absolute top-0 left-0 right-0 h-1.5 flex">
-                        <div class="w-1/2 bg-phRed"></div>
-                        <div class="w-1/2 bg-phYellow"></div>
-                    </div>
-                    <span class="inline-block px-3 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
-                        FRIENDS &amp; REFERRALS · 2 OF 2
-                    </span>
-                    <h2 class="signboard-title text-2xl sm:text-3xl text-white mt-2.5 leading-snug">
-                        Exclusive Palawan Concierge
-                    </h2>
-                    <p class="text-xs text-blue-200 font-semibold mt-1">
-                        Direct booking assistance for friends, circle, and referrals.
-                    </p>
-                </div>
-
-                <div class="p-6 space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button type="button" onclick="setAccessType('friend')"
-                            class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${isFriend ? 'border-phBlue bg-blue-50/70' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
-                            ${checkIconSvg(isFriend ? 'bg-phBlue' : 'bg-slate-200', isFriend ? '#FFFFFF' : '#64748B')}
-                            <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-900">Direct Friend of Alvir</div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">Personal friend or direct contact</div>
-                            </div>
-                        </button>
-
-                        <button type="button" onclick="setAccessType('referral')"
-                            class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${!isFriend ? 'border-phRed bg-red-50/60' : 'border-slate-200 bg-white hover:border-phRed/40'}">
-                            ${checkIconSvg(!isFriend ? 'bg-phRed' : 'bg-slate-200', !isFriend ? '#FFFFFF' : '#64748B')}
-                            <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-slate-900">Friend of a Friend / Referral</div>
-                                <div class="text-[11px] text-slate-500 mt-0.5">Referred by a mutual friend</div>
-                            </div>
-                        </button>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                        <label for="referrerInput" class="block text-xs sm:text-sm font-extrabold text-slate-900">
-                            Who referred you to me?
-                            <span class="font-medium text-slate-500 text-xs">
-                                ${isFriend ? '(Optional if direct friend)' : '(Required)'}
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <div class="md:col-span-1 relative min-h-[260px] md:min-h-full bg-phBlueDark overflow-hidden">
+                        <img src="1000034697.jpg" alt="The Owner - Traveler, Explorer and Certified Freediver"
+                            class="w-full h-full object-cover object-center absolute inset-0" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="inline-block px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
+                                Meet the Owner · 3 of 3
                             </span>
-                        </label>
-                        <input id="referrerInput" type="text"
-                            value="${state.referrerName.replace(/"/g, '&quot;')}"
-                            oninput="updateReferrerName(this.value)"
-                            placeholder="Enter your friend's name here..."
-                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:border-phBlue" />
+                            <div class="signboard-title text-xl mt-1.5 leading-tight">The Owner</div>
+                            <div class="text-[11px] text-slate-200 font-medium">Traveler · Explorer · Certified Freediver</div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
-                    <button type="button" onclick="prevIntroStep()"
-                        class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100">
-                        ← Back
-                    </button>
-                    <button type="button" id="introStep2OkBtn" ${canProceed ? '' : 'disabled'} onclick="finishOnboarding()"
-                        class="px-6 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition ${canProceed ? 'bg-phBlue hover:bg-phBlueDark text-white shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
-                        Start Palawan Calculator →
-                    </button>
+                    <div class="md:col-span-2 flex flex-col justify-between">
+                        <div>
+                            <div class="bg-gradient-to-r from-phBlue to-phBlueDark text-white px-6 py-4 border-b border-blue-900/40">
+                                <h2 class="signboard-title text-2xl sm:text-3xl text-white leading-tight">
+                                    Meet the Owner
+                                </h2>
+                                <p class="text-xs text-blue-200 font-semibold mt-0.5">
+                                    Passionate Traveler · Explorer · Certified Freediver
+                                </p>
+                            </div>
+
+                            <div class="p-5 sm:p-6 space-y-4">
+                                <div class="p-4 rounded-2xl bg-blue-50/75 border border-blue-200/80 space-y-1.5">
+                                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-phRed">
+                                        What Makes This Different From Your Usual Agencies
+                                    </div>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                                        The owner loves to travel, explore, freedive and make new friends—building every Palawan trip from first-hand island experience. <strong class="text-phBlue">Unlike typical agencies that hand over a generic itinerary and disappear, the owner provides real-time assistance throughout your entire trip and breaks down every peso of your budget.</strong>
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phBlue', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">100% First-Hand Explored Routes</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Every Palawan lagoon, island tour, and local operator has been personally traveled and vetted.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phRed', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Real-Time Trip Assistance</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Direct, active support throughout the entire duration of your trip—from departure until you fly home.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phBlue', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Every Peso Budget Breakdown</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Complete transparency covering stays, joiner tours, airport vans, and on-site fees.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phRed', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Smart Pacing &amp; Freedive Tips</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Realistic energy-level pacing plus optional on-tour guiding and underwater photo tips.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                            <button type="button" onclick="prevIntroStep()"
+                                class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100">
+                                ← Back
+                            </button>
+                            <button type="button" onclick="finishOnboarding()"
+                                class="px-6 py-2.5 rounded-2xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                                Start Palawan Calculator →
+                            </button>
+                        </div>
+                    </div>
                 </div>
             `;
         }
 
         function nextIntroStep() {
             ensureBgmPlaying();
-            if (state.introStep < 2) {
+            if (state.introStep === 2 && state.accessType === 'referral' && !state.referrerName.trim()) return;
+            if (state.introStep < 3) {
                 state.introStep++;
                 renderOnboarding();
             } else {
@@ -1424,7 +1694,11 @@
             renderOnboarding();
         }
 
-        // Web Audio Sound Effects
+        // ============================================================
+        // MULTI-VARIATION PINOY JEEPNEY SOUND EFFECTS ENGINE
+        // ============================================================
+        let lastJeepVariation = -1;
+
         function getAudioCtx() {
             if (!state.soundEnabled) return null;
             if (!audioCtx) {
@@ -1444,7 +1718,7 @@
             osc.type = type;
             osc.frequency.setValueAtTime(freq, now);
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1452,16 +1726,56 @@
             osc.stop(now + duration + 0.02);
         }
 
+        function playJeepDualHorn(f1, f2, duration, delay = 0, gainVal = 0.045) {
+            playTone(f1, duration, 'sawtooth', gainVal, delay);
+            playTone(f2, duration, 'triangle', gainVal * 0.9, delay);
+        }
+
+        function playRandomJeepHorn() {
+            if (!state.soundEnabled) return;
+            let idx = Math.floor(Math.random() * 6);
+            if (idx === lastJeepVariation) idx = (idx + 1) % 6;
+            lastJeepVariation = idx;
+
+            if (idx === 0) {
+                playJeepDualHorn(440, 554.37, 0.11, 0, 0.045);
+                playJeepDualHorn(440, 554.37, 0.14, 0.15, 0.05);
+            } else if (idx === 1) {
+                playJeepDualHorn(523.25, 659.25, 0.09, 0, 0.04);
+                playJeepDualHorn(587.33, 739.99, 0.09, 0.11, 0.04);
+                playJeepDualHorn(659.25, 830.61, 0.18, 0.22, 0.05);
+            } else if (idx === 2) {
+                playJeepDualHorn(493.88, 622.25, 0.07, 0, 0.042);
+                playJeepDualHorn(493.88, 622.25, 0.07, 0.10, 0.042);
+                playJeepDualHorn(587.33, 739.99, 0.16, 0.20, 0.048);
+            } else if (idx === 3) {
+                playTone(75, 0.22, 'sawtooth', 0.035, 0);
+                playTone(110, 0.20, 'triangle', 0.035, 0.03);
+                playJeepDualHorn(415.30, 523.25, 0.16, 0.14, 0.05);
+            } else if (idx === 4) {
+                playTone(1318.5, 0.09, 'sine', 0.04, 0);
+                playTone(1567.98, 0.12, 'sine', 0.04, 0.08);
+                playJeepDualHorn(466.16, 587.33, 0.13, 0.17, 0.045);
+            } else {
+                playJeepDualHorn(392.00, 493.88, 0.08, 0, 0.04);
+                playJeepDualHorn(493.88, 622.25, 0.08, 0.09, 0.04);
+                playJeepDualHorn(587.33, 739.99, 0.08, 0.18, 0.04);
+                playJeepDualHorn(783.99, 987.77, 0.18, 0.27, 0.05);
+            }
+        }
+
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('button, label');
+            if (!btn) return;
+            if (btn.id === 'btnSound' || btn.id === 'btnBgm') return;
+            if (btn.disabled) return;
+            playRandomJeepHorn();
+        }, true);
+
         function sfxWhangOdTap() {
             playTone(320, 0.07, 'triangle', 0.045, 0);
             playTone(440, 0.07, 'triangle', 0.045, 0.14);
             playTone(320, 0.07, 'triangle', 0.045, 0.28);
-        }
-
-        function sfxJeepStep() {
-            playTone(140, 0.14, 'triangle', 0.035, 0);
-            playTone(587.33, 0.18, 'sine', 0.03, 0.07);
-            playTone(880, 0.14, 'sine', 0.025, 0.14);
         }
 
         function sfxSparkle() {
@@ -1486,7 +1800,7 @@
             state.soundEnabled = !state.soundEnabled;
             document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
             document.getElementById('soundLabel').textContent = state.soundEnabled ? 'SFX ON' : 'SFX OFF';
-            if (state.soundEnabled) playTone(660, 0.1, 'sine', 0.03, 0);
+            if (state.soundEnabled) playRandomJeepHorn();
         }
 
         // Palawan Wildlife Animations (Dugong, Pawikan, Butanding)
@@ -1600,7 +1914,6 @@
             render();
         }
 
-        // Render Header Main Tabs (Coron, El Nido, PPS, Balabac, Port Barton)
         function renderPalawanMainTabs() {
             const order = ['pps', 'coron', 'elnido', 'balabac', 'portbarton'];
             const container = document.getElementById('palawanMainTabs');
@@ -1611,7 +1924,7 @@
                 const active = state.activeDest === k;
                 return `
                     <button type="button" onclick="selectPalawanDest('${k}')"
-                        class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border ${
+                        class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border ${
                             active
                                 ? 'bg-phBlue text-white border-phBlue shadow-xs'
                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-phBlue/50 hover:bg-blue-50/50'
@@ -1674,12 +1987,10 @@
                         </defs>
                         <rect width="400" height="132" fill="url(#palSky_${d.key}_${state.slideIndex})"/>
                         <circle cx="326" cy="40" r="20" fill="#FCD116"/>
-                        <!-- Limestone Karst Cliffs -->
                         <polygon points="18,132 58,54 96,132" fill="${slide.accent}"/>
                         <polygon points="74,132 128,42 178,132" fill="#065F46"/>
                         <polygon points="246,132 304,58 362,132" fill="${slide.accent}"/>
                         <rect y="132" width="400" height="73" fill="url(#palSea_${d.key}_${state.slideIndex})"/>
-                        <!-- Outrigger Bangka Boat -->
                         <path d="M168,158 Q205,168 242,158 L234,150 L176,150 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
                         <line x1="158" y1="162" x2="252" y2="162" stroke="#FCD116" stroke-width="2.5"/>
                         <path d="M36,176 Q96,170 156,176 T276,176 T372,176" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.7"/>
@@ -1714,13 +2025,92 @@
                 `${q.accom.name} (${q.nights}N) + ${state.selectedTours.length} Tour(s) + ${state.selectedTransfers.length} Transfer(s)`;
         }
 
+        // Room Assignment Helpers (Same as Main Planner)
+        function ensureRoomSetupArray() {
+            const roomCount = Math.max(1, state.rooms);
+            while (state.roomSetup.length < roomCount) {
+                state.roomSetup.push({ adults: 0, seniors: 0, teens: 0, children: 0 });
+            }
+            if (state.roomSetup.length > roomCount) state.roomSetup.length = roomCount;
+        }
+
+        function resetRoomsToZero() {
+            const n = Math.max(1, state.rooms);
+            state.roomSetup = Array.from({ length: n }, () => ({ adults: 0, seniors: 0, teens: 0, children: 0 }));
+            render();
+        }
+
+        function autoArrangeRooms() {
+            ensureRoomSetupArray();
+            const n = state.roomSetup.length;
+            state.roomSetup = Array.from({ length: n }, () => ({ adults: 0, seniors: 0, teens: 0, children: 0 }));
+            ['adults', 'seniors', 'teens', 'children'].forEach(k => {
+                let qty = state[k];
+                let idx = 0;
+                while (qty > 0) {
+                    state.roomSetup[idx % n][k]++;
+                    qty--;
+                    idx++;
+                }
+            });
+            render();
+        }
+
+        function getAssignedTotals() {
+            ensureRoomSetupArray();
+            return state.roomSetup.reduce((acc, r) => {
+                acc.adults += r.adults;
+                acc.seniors += r.seniors;
+                acc.teens += r.teens;
+                acc.children += r.children;
+                return acc;
+            }, { adults: 0, seniors: 0, teens: 0, children: 0 });
+        }
+
+        function changeRoomGuest(roomIdx, key, delta) {
+            ensureRoomSetupArray();
+            const assigned = getAssignedTotals();
+            const nextVal = state.roomSetup[roomIdx][key] + delta;
+            if (nextVal < 0) return;
+            if (delta > 0 && assigned[key] >= state[key]) return;
+            state.roomSetup[roomIdx][key] = nextVal;
+            render();
+        }
+
+        function isRoomAssignmentComplete() {
+            if (!hasRoomSetupStep()) return true;
+            const assigned = getAssignedTotals();
+            return (
+                assigned.adults === state.adults &&
+                assigned.seniors === state.seniors &&
+                assigned.teens === state.teens &&
+                assigned.children === state.children
+            );
+        }
+
+        function formatRoomGuestLabels(r) {
+            const parts = [];
+            if (r.adults > 0) parts.push(`${r.adults} ${r.adults === 1 ? 'Adult' : 'Adults'}`);
+            if (r.seniors > 0) parts.push(`${r.seniors} ${r.seniors === 1 ? 'Senior' : 'Seniors'}`);
+            if (r.teens > 0) parts.push(`${r.teens} ${r.teens === 1 ? 'Teen' : 'Teens'}`);
+            if (r.children > 0) parts.push(`${r.children} ${r.children === 1 ? 'Child / Infant' : 'Children / Infants'}`);
+            return parts.length ? parts.join(', ') : 'Unassigned';
+        }
+
         // State Updaters
         function updateTotalPax(delta) {
             const next = state.totalPax + delta;
             if (next < 1) return;
             state.totalPax = next;
-            state.adults = next;
-            state.rooms = Math.max(1, Math.ceil(next / 2));
+            if (state.totalPax > 3 && state.rooms < 1) state.rooms = 1;
+            render();
+        }
+
+        function changeClassCount(key, delta) {
+            const next = state[key] + delta;
+            if (next < 0) return;
+            state[key] = next;
+            state.roomSetup = [];
             render();
         }
 
@@ -1728,18 +2118,12 @@
             const next = state.rooms + delta;
             if (next < 1) return;
             state.rooms = next;
+            ensureRoomSetupArray();
             render();
         }
 
-        function selectDuration(code) {
-            state.duration = code;
-            render();
-        }
-
-        function selectAccomTier(tier) {
-            state.accomTier = tier;
-            render();
-        }
+        function selectDuration(code) { state.duration = code; render(); }
+        function selectAccomTier(tier) { state.accomTier = tier; render(); }
 
         function toggleTour(id) {
             const idx = state.selectedTours.indexOf(id);
@@ -1769,31 +2153,49 @@
             render();
         }
 
+        function canGoNext() {
+            if (state.step === 2) return (state.adults + state.seniors + state.teens + state.children) === state.totalPax;
+            if (state.step === 4) return isRoomAssignmentComplete();
+            return true;
+        }
+
         function nextStep() {
+            if (!canGoNext()) return;
             ensureBgmPlaying();
-            if (state.step < 6) {
+            const steps = getActiveSteps();
+            const idx = steps.indexOf(state.step);
+            if (idx >= 0 && idx < steps.length - 1) {
                 triggerWildlifeTransition();
-                sfxJeepStep();
-                state.step++;
-                if (state.step === 6) sfxFinishLine();
+                state.step = steps[idx + 1];
+                if (state.step === steps[steps.length - 1]) sfxFinishLine();
+                if (state.step === 4) ensureRoomSetupArray();
                 render();
             }
         }
 
         function prevStep() {
-            if (state.step > 1) {
-                state.step--;
+            const steps = getActiveSteps();
+            const idx = steps.indexOf(state.step);
+            if (idx > 0) {
+                state.step = steps[idx - 1];
                 render();
             }
         }
 
         function goToSummaryStep() {
-            state.step = 6;
+            state.step = 9;
             render();
         }
 
         function resetAll() {
             selectPalawanDest(state.activeDest);
+            state.totalPax = 2;
+            state.adults = 2;
+            state.seniors = 0;
+            state.teens = 0;
+            state.children = 0;
+            state.rooms = 1;
+            state.roomSetup = [];
             state.agreeEnvFee = false;
             state.agreeAirfare = false;
             state.agreeDownpayment = false;
@@ -1821,6 +2223,10 @@
             const chosenTransfers = d.transfers.filter(x => state.selectedTransfers.includes(x.id));
             const chosenGears = GEAR_RENTALS.filter(x => state.selectedGears.includes(x.id));
 
+            const roomLines = hasRoomSetupStep()
+                ? state.roomSetup.map((r, i) => `  Room ${i + 1}: ${formatRoomGuestLabels(r)}`).join('\n')
+                : `  Rooms: ${state.rooms}`;
+
             const accessLabel = state.accessType === 'friend'
                 ? `Direct Friend${state.referrerName.trim() ? ` (${state.referrerName.trim()})` : ''}`
                 : `Referred by ${state.referrerName.trim()}`;
@@ -1829,10 +2235,12 @@
                 '========================================',
                 '   BYAHE NI ALVIR — PALAWAN EXCLUSIVE',
                 '========================================',
-                `Route      : Manila (MNL) -> ${d.finishAirport}`,
+                `Route      : Manila -> ${d.shortName}`,
                 `Destination: ${d.tabLabel}`,
                 `Duration   : ${q.durLabel}`,
-                `Travelers  : ${state.totalPax} Pax (${state.rooms} Room${state.rooms > 1 ? 's' : ''})`,
+                `Total Pax  : ${state.totalPax} (${state.rooms} Room${state.rooms > 1 ? 's' : ''})`,
+                `Breakdown  : ${state.adults} Adults, ${state.seniors} Seniors, ${state.teens} Teens, ${state.children} Child/Infant`,
+                ...(hasRoomSetupStep() ? ['Room Setup :', roomLines] : []),
                 `Access     : ${accessLabel}`,
                 '----------------------------------------',
                 `Stay Tier  : ${q.accom.name}`,
@@ -1856,7 +2264,7 @@
                 `TOTAL EST. : ${formatPeso(q.grandTotal)} (${state.totalPax} Pax)`,
                 '----------------------------------------',
                 'Exclusions :',
-                '  • Roundtrip Airfare (MNL <-> Palawan)',
+                `  • Roundtrip Airfare (Manila <-> ${d.shortName})`,
                 `  • ${d.envFeeNote}`,
                 '========================================',
                 'Screenshot this page and send to Alvir.',
@@ -1892,32 +2300,40 @@
             if (el) el.textContent = t().copied;
         }
 
-        // Progress Track & Jeepney Signboard Renderer
+        // Frozen Progress Track & Jeepney Signboard Renderer
         function renderStepStrip() {
             const d = currentDest();
             const tr = t();
-            const totalSteps = 6;
-            const pct = Math.round((state.step / totalSteps) * 100);
-            const isFinal = state.step === totalSteps;
+            const steps = getActiveSteps();
+            const currentIdx = Math.max(0, steps.indexOf(state.step));
+            const pct = Math.round(((currentIdx + 1) / steps.length) * 100);
+            const isFinal = currentIdx === steps.length - 1;
 
-            document.getElementById('routeHeaderLabel').textContent = `${d.jeepSign} (${state.duration})`;
+            document.getElementById('jeepSignboardBadge').textContent = `★ ${d.jeepSign} ★`;
+            document.getElementById('jeepSvgSignboardText').textContent =
+                d.jeepSign.length > 22 ? d.jeepSign.slice(0, 21) + '…' : d.jeepSign;
+            document.getElementById('finishDestinationLabel').textContent = d.shortName;
             document.getElementById('routeSubStations').textContent = d.routeSub;
-            document.getElementById('finishAirportLabel').textContent = d.finishAirport;
-            document.getElementById('jeepSignText').textContent = d.jeepSign;
+
+            const barkerText = document.getElementById('tarsierBarkerText');
+            if (barkerText) {
+                barkerText.textContent = isFinal
+                    ? `"Nandito na tayo sa ${d.shortName}! Screenshot na!"`
+                    : `"Oh punuin n'yo na, lalakad na pa-${d.shortName}!"`;
+            }
 
             document.getElementById('routeProgressFill').style.width = `${pct}%`;
-            // Jeep moves smoothly between Start (Manila ~22%) and Finish Line (~76%)
-            const jeepLeft = 22 + ((state.step - 1) / (totalSteps - 1)) * 54;
+            const jeepLeft = 20 + (currentIdx / Math.max(1, steps.length - 1)) * 56;
             document.getElementById('jeepneyMover').style.left = `${jeepLeft}%`;
             document.getElementById('routePercentText').textContent = `${pct}%`;
             document.getElementById('finishCelebration').classList.toggle('hidden', !isFinal);
 
-            document.getElementById('stepStrip').innerHTML = [1, 2, 3, 4, 5, 6].map(s => {
+            document.getElementById('stepStrip').innerHTML = steps.map(s => {
                 const active = s === state.step;
-                const done = s < state.step;
+                const done = steps.indexOf(s) < currentIdx;
                 return `
                     <button type="button" onclick="state.step=${s}; render();"
-                        class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                        class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${
                             active
                                 ? 'bg-phBlue text-white border-phBlue shadow-xs'
                                 : done
@@ -1930,53 +2346,163 @@
             }).join('');
         }
 
+        function counterBox(label, value, onMinus, onPlus, disabledPlus = false) {
+            return `
+                <div class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-slate-50/90">
+                    <span class="font-semibold text-xs sm:text-sm text-slate-800">${label}</span>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="${onMinus}" class="w-8 h-8 rounded-xl bg-white border border-slate-300 font-bold text-slate-800 hover:bg-slate-100">-</button>
+                        <span class="w-7 text-center font-extrabold text-base text-phBlue">${value}</span>
+                        <button type="button" ${disabledPlus ? 'disabled' : ''} onclick="${onPlus}" class="w-8 h-8 rounded-xl ${disabledPlus ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-phBlue text-white hover:bg-phBlueDark'} font-bold">+</button>
+                    </div>
+                </div>
+            `;
+        }
+
         function renderStepBody() {
             const d = currentDest();
             const tr = t();
             const q = calculateQuote();
 
-            // STEP 1: Pax & Rooms
+            // STEP 1: TOTAL PAX
             if (state.step === 1) {
                 return `
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue text-[10px] font-extrabold uppercase tracking-wider">
-                            ${d.jeepSign} · Station 1 of 6
+                            ${d.jeepSign} · Step 1
                         </span>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.s1Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s1Sub}</p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-                            <div class="p-5 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
-                                <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Total Travelers (Pax)</div>
-                                <div class="flex items-center justify-center gap-5 mt-4">
-                                    <button type="button" onclick="updateTotalPax(-1)" class="w-11 h-11 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold text-slate-800 hover:bg-slate-100">-</button>
-                                    <span class="text-4xl font-black text-phBlue">${state.totalPax}</span>
-                                    <button type="button" onclick="updateTotalPax(1)" class="w-11 h-11 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
-                                </div>
-                            </div>
-
-                            <div class="p-5 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
-                                <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Private AC Rooms</div>
-                                <div class="flex items-center justify-center gap-5 mt-4">
-                                    <button type="button" onclick="changeRooms(-1)" class="w-11 h-11 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold text-slate-800 hover:bg-slate-100">-</button>
-                                    <span class="text-4xl font-black text-phBlue">${state.rooms}</span>
-                                    <button type="button" onclick="changeRooms(1)" class="w-11 h-11 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
-                                </div>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.paxTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.paxSub}</p>
+                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
+                            <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Overall Pax</div>
+                            <div class="flex items-center justify-center gap-6 mt-4">
+                                <button type="button" onclick="updateTotalPax(-1)" class="w-12 h-12 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold text-slate-800 hover:bg-slate-100">-</button>
+                                <span class="text-4xl font-black text-phBlue">${state.totalPax}</span>
+                                <button type="button" onclick="updateTotalPax(1)" class="w-12 h-12 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
                             </div>
                         </div>
                     </div>
                 `;
             }
 
-            // STEP 2: Days & Nights
+            // STEP 2: AGE BREAKDOWN
             if (state.step === 2) {
+                const currentSum = state.adults + state.seniors + state.teens + state.children;
+                const matches = currentSum === state.totalPax;
                 return `
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue text-[10px] font-extrabold uppercase tracking-wider">
-                            ${d.jeepSign} · Station 2 of 6
+                            ${d.jeepSign} · Step 2
                         </span>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.s2Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s2Sub}</p>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.classTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.classSub}${state.totalPax})</p>
+
+                        <div class="mt-3 flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-extrabold ${matches ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-phRed border border-red-200'}">
+                            <span>Selected: ${currentSum} / ${state.totalPax}</span>
+                            <span>${matches ? 'MATCHED' : tr.classMismatch}</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                            ${counterBox(tr.adults, state.adults, "changeClassCount('adults', -1)", "changeClassCount('adults', 1)")}
+                            ${counterBox(tr.seniors, state.seniors, "changeClassCount('seniors', -1)", "changeClassCount('seniors', 1)")}
+                            ${counterBox(tr.teens, state.teens, "changeClassCount('teens', -1)", "changeClassCount('teens', 1)")}
+                            ${counterBox(tr.children, state.children, "changeClassCount('children', -1)", "changeClassCount('children', 1)")}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // STEP 3: ROOM COUNT
+            if (state.step === 3) {
+                return `
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue text-[10px] font-extrabold uppercase tracking-wider">
+                            ${d.jeepSign} · Step 3
+                        </span>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.roomsTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.roomsSub}</p>
+                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
+                            <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Private AC Rooms</div>
+                            <div class="flex items-center justify-center gap-6 mt-4">
+                                <button type="button" onclick="changeRooms(-1)" class="w-12 h-12 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold text-slate-800 hover:bg-slate-100">-</button>
+                                <span class="text-4xl font-black text-phBlue">${state.rooms}</span>
+                                <button type="button" onclick="changeRooms(1)" class="w-12 h-12 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // STEP 4: ROOM ARRANGEMENT SETUP (>3 PAX)
+            if (state.step === 4) {
+                ensureRoomSetupArray();
+                const assigned = getAssignedTotals();
+                const remAdults = Math.max(0, state.adults - assigned.adults);
+                const remSeniors = Math.max(0, state.seniors - assigned.seniors);
+                const remTeens = Math.max(0, state.teens - assigned.teens);
+                const remChildren = Math.max(0, state.children - assigned.children);
+                const allAssigned = isRoomAssignmentComplete();
+
+                return `
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.setupTitle}</h2>
+                                <p class="text-xs sm:text-sm text-slate-500">${tr.setupSub}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="resetRoomsToZero()" class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-200">
+                                    ${tr.clearRooms}
+                                </button>
+                                <button type="button" onclick="autoArrangeRooms()" class="px-3 py-1.5 rounded-xl bg-phYellow text-slate-950 font-extrabold text-xs hover:brightness-95">
+                                    ${tr.autoArrange}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 p-3 rounded-2xl border text-xs font-bold ${allAssigned ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-slate-900'}">
+                            <div class="mb-1.5 font-extrabold">${allAssigned ? '✓ Room assignment complete!' : tr.setupGuide}</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-0.5 rounded-lg bg-white border border-slate-200">${tr.remaining}:</span>
+                                <span class="px-2 py-0.5 rounded-lg ${remAdults > 0 ? 'bg-phBlue text-white' : 'bg-white text-slate-500 border border-slate-200'}">${remAdults} Adults</span>
+                                <span class="px-2 py-0.5 rounded-lg ${remSeniors > 0 ? 'bg-phBlue text-white' : 'bg-white text-slate-500 border border-slate-200'}">${remSeniors} Seniors</span>
+                                <span class="px-2 py-0.5 rounded-lg ${remTeens > 0 ? 'bg-phBlue text-white' : 'bg-white text-slate-500 border border-slate-200'}">${remTeens} Teens</span>
+                                <span class="px-2 py-0.5 rounded-lg ${remChildren > 0 ? 'bg-phBlue text-white' : 'bg-white text-slate-500 border border-slate-200'}">${remChildren} Children / Infant</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 max-h-[42vh] overflow-y-auto thin-scroll pr-1">
+                            ${state.roomSetup.map((r, idx) => {
+                                const paxInRoom = r.adults + r.seniors + r.teens + r.children;
+                                return `
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-2xs">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="signboard-title text-base text-phBlue">Room ${idx + 1}</span>
+                                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue">${paxInRoom} pax</span>
+                                        </div>
+                                        <div class="space-y-2 text-xs">
+                                            ${counterBox('Adults', r.adults, `changeRoomGuest(${idx},'adults',-1)`, `changeRoomGuest(${idx},'adults',1)`, assigned.adults >= state.adults)}
+                                            ${counterBox('Seniors', r.seniors, `changeRoomGuest(${idx},'seniors',-1)`, `changeRoomGuest(${idx},'seniors',1)`, assigned.seniors >= state.seniors)}
+                                            ${counterBox('Teens', r.teens, `changeRoomGuest(${idx},'teens',-1)`, `changeRoomGuest(${idx},'teens',1)`, assigned.teens >= state.teens)}
+                                            ${counterBox('Children / Infant', r.children, `changeRoomGuest(${idx},'children',-1)`, `changeRoomGuest(${idx},'children',1)`, assigned.children >= state.children)}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // STEP 5: DAYS & NIGHTS
+            if (state.step === 5) {
+                return `
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue text-[10px] font-extrabold uppercase tracking-wider">
+                            ${d.jeepSign} · Days &amp; Nights
+                        </span>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.durTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.durSub}</p>
 
                         <div class="space-y-3 mt-5">
                             ${d.durations.map(dur => {
@@ -1997,22 +2523,22 @@
                 `;
             }
 
-            // STEP 3: Budget Accommodation vs Midrange Accommodation
-            if (state.step === 3) {
+            // STEP 6: BUDGET ACCOMMODATION VS MIDRANGE ACCOMMODATION
+            if (state.step === 6) {
                 const tiers = ['budget', 'midrange'];
                 return `
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue text-[10px] font-extrabold uppercase tracking-wider">
-                            ${d.jeepSign} · Station 3 of 6
+                            ${d.jeepSign} · Stay Tier
                         </span>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.s3Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s3Sub}</p>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.stayTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.staySub}</p>
 
                         <div class="space-y-3.5 mt-5">
                             ${tiers.map(tierKey => {
                                 const item = d.accommodations[tierKey];
                                 const sel = state.accomTier === tierKey;
-                                const stayCost = item.perPaxPerNight * q.nights;
+                                const stayCost = item.perPaxPerNight > 0 ? toCharmPrice(item.perPaxPerNight * q.nights) : 0;
                                 return `
                                     <button type="button" onclick="selectAccomTier('${tierKey}')"
                                         class="w-full text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phBlue bg-blue-50/75 shadow-xs' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
@@ -2039,16 +2565,16 @@
                 `;
             }
 
-            // STEP 4: Tours & Airport Transfers
-            if (state.step === 4) {
+            // STEP 7: TOURS & AIRPORT TRANSFERS
+            if (state.step === 7) {
                 return `
                     <div class="space-y-4 max-h-[58vh] overflow-y-auto thin-scroll pr-1">
                         <div>
                             <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue text-[10px] font-extrabold uppercase tracking-wider">
-                                ${d.jeepSign} · Station 4 of 6
+                                ${d.jeepSign} · Tours &amp; Transfers
                             </span>
-                            <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.s4Title}</h2>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s4Sub}</p>
+                            <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.toursTitle}</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.toursSub}</p>
                         </div>
 
                         <div>
@@ -2106,15 +2632,15 @@
                 `;
             }
 
-            // STEP 5: Gear Rentals (Mask & Snorkel valid for tour duration; Kayaks brought onto the boat; NO GoPro)
-            if (state.step === 5) {
+            // STEP 8: GEAR RENTALS (NO GOPRO)
+            if (state.step === 8) {
                 return `
                     <div>
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue text-[10px] font-extrabold uppercase tracking-wider">
-                            ${d.jeepSign} · Station 5 of 6
+                            ${d.jeepSign} · Gear Rentals
                         </span>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.s5Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s5Sub}</p>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue mt-1.5">${tr.gearTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.gearSub}</p>
 
                         <div class="mt-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
                             <span class="text-xs font-extrabold text-slate-800">Number of Tour Days for Rental:</span>
@@ -2150,13 +2676,13 @@
                 `;
             }
 
-            // STEP 6: Summary & Exclusions Confirmation
+            // STEP 9: SUMMARY & EXCLUSIONS CONFIRMATION
             const readySummary = allTermsChecked();
             return `
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-full bg-phRed text-white text-[10px] font-extrabold uppercase">Finish Line</span>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s6Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.summaryTitle}</h2>
                     </div>
 
                     <div class="mt-3 p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200 flex flex-wrap items-center justify-between gap-2">
@@ -2181,12 +2707,12 @@
                             </div>
                         </label>
 
-                        <label class="flex items-start gap-3 p-3 rounded-2xl border-2 cursor-pointer transition ${state.agreeAirfare ? 'checked' : ''} ${state.agreeAirfare ? 'border-phBlue bg-blue-50/60' : 'border-slate-200 bg-slate-50 hover:border-phBlue/40'}">
+                        <label class="flex items-start gap-3 p-3 rounded-2xl border-2 cursor-pointer transition ${state.agreeAirfare ? 'border-phBlue bg-blue-50/60' : 'border-slate-200 bg-slate-50 hover:border-phBlue/40'}">
                             <input type="checkbox" ${state.agreeAirfare ? 'checked' : ''} onchange="toggleTermCheck('agreeAirfare', this.checked)" class="w-4 h-4 mt-0.5 accent-phBlue shrink-0">
                             <div>
                                 <div class="font-extrabold text-slate-900">2. Airfare Exclusion &amp; Weather Advisory</div>
                                 <p class="text-slate-600 mt-0.5 leading-relaxed">
-                                    Roundtrip airfare (Manila ↔ ${d.finishAirport}) is excluded from this land/island computation and can be quoted separately upon request.
+                                    Roundtrip airfare (Manila ↔ ${d.shortName}) is excluded from this land/island computation and can be quoted separately upon request.
                                 </p>
                             </div>
                         </label>
@@ -2232,8 +2758,10 @@
             renderLiveSnapshot();
 
             const tr = t();
-            const isFirst = state.step === 1;
-            const isLast = state.step === 6;
+            const steps = getActiveSteps();
+            const isFirst = steps.indexOf(state.step) === 0;
+            const isLast = steps.indexOf(state.step) === steps.length - 1;
+            const nextAllowed = canGoNext();
 
             document.getElementById('stepCard').innerHTML = `
                 ${renderStepBody()}
@@ -2250,8 +2778,8 @@
                     </div>
 
                     ${!isLast ? `
-                        <button id="mainNextBtn" type="button" onclick="nextStep()"
-                            class="px-5 py-2 rounded-xl text-xs font-extrabold bg-phBlue text-white hover:bg-phBlueDark shadow-xs">
+                        <button id="mainNextBtn" type="button" ${nextAllowed ? '' : 'disabled'} onclick="nextStep()"
+                            class="px-5 py-2 rounded-xl text-xs font-extrabold ${nextAllowed ? 'bg-phBlue text-white hover:bg-phBlueDark shadow-xs' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
                             ${tr.next} →
                         </button>
                     ` : ''}
